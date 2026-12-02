@@ -62,6 +62,8 @@ run)
 *)
     size=${1:-1600x900}
     "$0" stop || true   # warnings already printed
+    # Every run starts from fresh settings (only ever wiped under /tmp).
+    case "$ROOT" in /tmp/?*) rm -rf "${ROOT:?}"/{config,data,cache,state} ;; esac
     mkdir -p "$ROOT"/{config,data/gnome-shell/extensions,cache,state}
     ln -sfn "$REPO/extension" "$ROOT/data/gnome-shell/extensions/$UUID"
     ln -sfn "$REPO/tools/dev-unsafe@m3e" "$ROOT/data/gnome-shell/extensions/dev-unsafe@m3e"
@@ -78,6 +80,8 @@ echo "NESTED_WAYLAND=m3e-nested-0" > \$ROOT/session.env
 echo "DBUS_SESSION_BUS_ADDRESS=\$DBUS_SESSION_BUS_ADDRESS" >> \$ROOT/session.env
 gsettings set org.gnome.shell enabled-extensions "['$UUID', 'dev-unsafe@m3e']"
 gsettings set org.gnome.shell disable-user-extensions false
+# Desktop icons would show the real ~/Desktop in screenshots; M3E_DISABLE adds more (e.g. the Ubuntu dock).
+gsettings set org.gnome.shell disabled-extensions "['ding@rastersoft.com'\${M3E_DISABLE:+, \$M3E_DISABLE}]"
 gsettings set org.gnome.desktop.interface color-scheme prefer-dark
 gsettings set org.gnome.desktop.background picture-uri "\${M3E_WALL:-$(gsettings get org.gnome.desktop.background picture-uri | tr -d "'")}"
 gsettings set org.gnome.desktop.background picture-uri-dark "\${M3E_WALL:-$(gsettings get org.gnome.desktop.background picture-uri-dark | tr -d "'")}"

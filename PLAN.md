@@ -66,3 +66,9 @@ tests/                        gjs tests (color engine, gtk.css block manager, sp
     rings now covered for every focusable widget).
   - GNOME 46 ignores JS transition progress functions; springs are fitted
     cubic-beziers played natively by Clutter (tools/fit-springs.py, <2% error).
+- 2026-12-02: P1 Shell look done (QS split buttons, M3E slider repaint, switches as
+  per-scheme SVGs, entries, overview, OSD, calendar). P3 partly: GTK4 shapes with a
+  switch, icon theme picker, contrast levels, light mode checked. P4 prep: README,
+  LICENSE, reproducible screenshots (tools/shots.sh: stock wallpaper, no personal data).
+  Not pushed yet. Open: GNOME 45/47/48 testing, overview/workspace motion
+  (St.Adjustment eases), app-grid polish.

@@ -24,12 +24,12 @@ app.connect('activate', () => {
     page.add(buttons);
 
     const list = new Adw.PreferencesGroup({title: 'Settings'});
-    list.add(new Adw.SwitchRow({title: 'Wi-Fi', subtitle: 'Connected to Drone1', active: true}));
+    list.add(new Adw.SwitchRow({title: 'Wi-Fi', subtitle: 'Connected to Home', active: true}));
     list.add(new Adw.SwitchRow({title: 'Bluetooth', subtitle: 'Off'}));
     const vol = new Adw.ActionRow({title: 'Volume'});
     vol.add_suffix(new Gtk.Scale({adjustment: new Gtk.Adjustment({upper: 100, value: 62}), width_request: 240, valign: Gtk.Align.CENTER}));
     list.add(vol);
-    list.add(new Adw.EntryRow({title: 'Device name', text: 'anas-laptop'}));
+    list.add(new Adw.EntryRow({title: 'Device name', text: 'my-laptop'}));
     list.add(new Adw.ComboRow({title: 'Style', model: Gtk.StringList.new(['Tonal spot', 'Vibrant', 'Expressive'])}));
     page.add(list);
 
