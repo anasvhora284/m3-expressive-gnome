@@ -355,14 +355,36 @@ StEntry StLabel.hint-text { color: {{on-surface-variant}}; }
   background-color: {{surface-container@0.82}};
   border-radius: 32px;
 }
+/* App icons sit on a tonal tile; on hover the tile morphs toward the "hover" shape. */
 #dash .dash-item-container .overview-icon,
 .app-well-app .overview-icon,
-.grid-search-result .overview-icon { border-radius: 22px; }
+.grid-search-result .overview-icon {
+  border-radius: {{shape-icon}};
+  transition-duration: 220ms;
+}
+.app-well-app .overview-icon { background-color: {{surface-container-high@0.55}}; padding: 8px; }
+#dash .dash-item-container .app-well-app .overview-icon { background-color: transparent; padding: 6px; }
 #dash .dash-item-container .app-well-app:hover .overview-icon,
 #dash .dash-item-container .show-apps:hover .overview-icon,
-.app-well-app:hover .overview-icon { background-color: {{on-surface@0.08}}; }
+.app-well-app:hover .overview-icon {
+  background-color: {{secondary-container}};
+  border-radius: {{shape-hover}};
+}
 #dash .dash-item-container .app-well-app:active .overview-icon,
-.app-well-app:active .overview-icon { background-color: {{on-surface@0.14}}; }
+.app-well-app:active .overview-icon { background-color: {{secondary-container+on-secondary-container@0.12}}; }
+.app-well-app .overview-label { font-weight: 500; color: {{on-surface}}; }
+
+/* Folders: big tonal tiles. */
+.app-folder {
+  background-color: {{secondary-container@0.7}};
+  color: {{on-secondary-container}};
+  border-radius: {{shape-folder}};
+  padding: 10px;
+  transition-duration: 220ms;
+}
+.app-folder:hover { background-color: {{secondary-container}}; border-radius: {{shape-hover}}; }
+.app-folder .overview-label, .app-folder StLabel { color: {{on-secondary-container}}; font-weight: 600; }
+.app-folder-dialog { border-radius: 40px; }
 #dash .dash-separator { background-color: {{outline-variant}}; }
 .app-grid-running-dot { background-color: {{primary}}; }
 .dash-label {
@@ -379,8 +401,14 @@ StEntry StLabel.hint-text { color: {{on-surface-variant}}; }
   border: none;
 }
 .app-folder-dialog .folder-name-label { font-weight: 800; }
-.page-indicator .page-indicator-icon { color: {{on-surface@0.5}}; }
-.page-indicator:checked .page-indicator-icon { color: {{primary}}; }
+/* Page dots: the current page stretches into a pill. */
+.page-indicator { spacing: 8px; transition-duration: 300ms; }
+.page-indicator .page-indicator-icon {
+  width: 8px; height: 8px;
+  background-color: {{on-surface@0.38}};
+  transition-duration: 300ms;
+}
+.page-indicator:checked .page-indicator-icon { width: 26px; background-color: {{primary}}; }
 
 .list-search-result:hover,
 .list-search-result:focus { background-color: {{on-surface@0.08}}; border-radius: 20px; }

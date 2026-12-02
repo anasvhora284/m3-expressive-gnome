@@ -48,6 +48,11 @@
       <default>true</default>
       <summary>Color GTK3 and GTK4/libadwaita apps</summary>
     </key>
+    <key name="icon-shape" type="s">
+      <choices><choice value="squircle"/><choice value="circle"/><choice value="rounded"/><choice value="square"/></choices>
+      <default>'squircle'</default>
+      <summary>Shape of app icon tiles and folders in the overview</summary>
+    </key>
     <key name="reload-apps" type="b">
       <default>false</default>
       <summary>Recolor already open apps right away (may briefly stall the desktop)</summary>

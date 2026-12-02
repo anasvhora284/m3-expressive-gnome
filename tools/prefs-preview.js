@@ -19,6 +19,9 @@ const app = new Adw.Application({application_id: 'io.github.anasvhora284.M3ePref
 app.connect('activate', () => {
     const window = new Adw.PreferencesWindow({application: app});
     new Prefs({...metadata, path: dir, dir: Gio.File.new_for_path(dir)}).fillPreferencesWindow(window);
+    // M3E_PAGE=shapes|motion|apps|about opens that page.
+    if (GLib.getenv('M3E_PAGE'))
+        window.visible_page_name = GLib.getenv('M3E_PAGE');
     window.present();
 });
 app.run([]);

@@ -10,6 +10,7 @@ import {ShellTheme} from './lib/shellTheme.js';
 import {Clock} from './lib/clock.js';
 import {Motion} from './lib/motion.js';
 import {Sliders} from './lib/slider.js';
+import {shapeTokens} from './lib/shapes.js';
 
 const SHELL_MAJOR = parseInt(Config.PACKAGE_VERSION, 10);
 
@@ -32,7 +33,7 @@ export default class M3Expressive extends Extension {
             [this._bg, this._bg.connect('changed::picture-uri', () => this._queueRefresh())],
             [this._bg, this._bg.connect('changed::picture-uri-dark', () => this._queueRefresh())],
             [this._iface, this._iface.connect('changed::color-scheme', () => this._queueRefresh())],
-            ...['color-source', 'custom-color', 'variant', 'contrast', 'theme-shell', 'theme-gtk', 'gtk-shapes']
+            ...['color-source', 'custom-color', 'variant', 'contrast', 'theme-shell', 'theme-gtk', 'gtk-shapes', 'icon-shape']
                 .map(k => [this._settings, this._settings.connect(`changed::${k}`, () => this._queueRefresh())]),
         ];
         this._lastGtk = null;
@@ -110,7 +111,7 @@ export default class M3Expressive extends Extension {
 
         // GNOME 46's Shell is always dark, so the Shell always gets the dark scheme.
         if (this._settings.get_boolean('theme-shell')) {
-            this._shell.apply(schemeFor(source, {...opts, dark: true}));
+            this._shell.apply({...schemeFor(source, {...opts, dark: true}), ...shapeTokens(this._settings.get_string('icon-shape'))});
             this._sliders.enable();
         } else {
             this._shell.unload();
