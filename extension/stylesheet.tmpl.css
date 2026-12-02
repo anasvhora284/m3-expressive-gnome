@@ -101,20 +101,21 @@
 .popup-separator-menu-item .popup-separator-menu-item-separator { background-color: {{outline-variant}}; height: 1px; }
 .popup-sub-menu { background-color: {{surface-container-high}}; border-radius: 18px; }
 
-/* ───────────── Sliders (thick M3E track; the handle ring fakes the M3E gap) ───────────── */
+/* ───────────── Sliders ─────────────
+ * Drawn by lib/slider.js in the M3 Expressive shape: thick track, tall bar handle, gaps.
+ * The handle radius is half the bar width so GNOME's pointer math matches the drawing. */
 
 .slider {
-  -barlevel-height: 14px;
-  -barlevel-background-color: {{surface-container-highest}};
+  height: 40px;
+  -barlevel-height: 16px;
+  -barlevel-background-color: {{secondary-container}};
   -barlevel-border-width: 0;
   -barlevel-active-background-color: {{primary}};
   -barlevel-overdrive-color: {{error}};
   -barlevel-overdrive-separator-width: 3px;
-  -slider-handle-radius: 10px;
-  -slider-handle-border-width: 4px;
-  -slider-handle-border-color: {{surface-container}};
+  -slider-handle-radius: 2px;
+  -slider-handle-border-width: 0;
   color: {{primary}};
-  height: 30px;
 }
 .slider:hover { color: {{primary}}; }
 
@@ -258,7 +259,7 @@
   color: {{on-primary}};
   font-weight: 800;
 }
-.calendar .calendar-day-heading { color: {{on-surface-variant}}; font-weight: 600; }
+.calendar .calendar-day-heading { color: {{on-surface-variant}}; font-weight: 600; background-color: transparent; }
 .calendar .pager-button { border-radius: 999px; background-color: transparent; color: {{on-surface}}; }
 .calendar .pager-button:hover { background-color: {{on-surface@0.08}}; }
 
@@ -303,15 +304,37 @@
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
 }
 .osd-window .level {
-  -barlevel-height: 10px;
+  height: 14px;
+  -barlevel-height: 14px;
+  -barlevel-border-width: 0;
   -barlevel-background-color: {{surface-container-highest}};
   -barlevel-active-background-color: {{primary}};
   -barlevel-overdrive-color: {{error}};
   border-radius: 999px;
 }
 .osd-window StIcon { color: {{on-surface}}; }
+.osd-window StLabel { font-weight: 600; }
+
+/* ───────────── Text fields (run dialog, passwords, folder names…) ───────────── */
+
+StEntry {
+  background-color: {{surface-container-highest}};
+  color: {{on-surface}};
+  border: 2px solid transparent;
+  border-radius: 16px;
+  box-shadow: none;
+  caret-color: {{primary}};
+  selection-background-color: {{primary}};
+  selected-color: {{on-primary}};
+}
+StEntry:hover { background-color: {{surface-container-highest+on-surface@0.08}}; }
+StEntry:focus { border-color: {{primary}}; }
+StEntry:insensitive { color: {{on-surface@0.38}}; background-color: {{on-surface@0.06}}; }
+StEntry StLabel.hint-text { color: {{on-surface-variant}}; }
 
 /* ───────────── Overview: search, dash, app grid, folders ───────────── */
+
+#overviewGroup { background-color: {{surface}}; }
 
 .search-entry {
   border-radius: 999px;
@@ -417,3 +440,13 @@
 .panel-button.clock-display:focus, .item-box:focus {
   box-shadow: 0 0 0 2px {{secondary}};
 }
+
+/* ───────────── Switches (M3: tall track, handle grows when on) ───────────── */
+
+.toggle-switch {
+  width: 52px;
+  height: 32px;
+  background-size: contain;
+  background-image: url("asset://toggle-off");
+}
+.toggle-switch:checked { background-image: url("asset://toggle-on"); }

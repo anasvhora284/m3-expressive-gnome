@@ -38,7 +38,7 @@ say "Installing the extension"
 glib-compile-schemas extension/schemas
 pack=$(mktemp -d)
 gnome-extensions pack extension --force --out-dir "$pack" \
-    --extra-source=lib --extra-source=stylesheet.tmpl.css >/dev/null
+    --extra-source=lib --extra-source=assets --extra-source=stylesheet.tmpl.css >/dev/null
 gnome-extensions install --force "$pack/$UUID.shell-extension.zip"
 rm -rf "$pack"
 

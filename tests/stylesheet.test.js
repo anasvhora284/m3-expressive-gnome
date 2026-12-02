@@ -11,6 +11,15 @@ for (const variant of Object.keys(VARIANTS)) {
     assert(css.split('{').length === css.split('}').length, `${variant}: braces balanced`);
 }
 const s = schemeFor(argbFromHex('#3f7ea8'), {dark: true});
+
+// Every asset the stylesheet points at exists and renders (shellTheme.js turns asset://NAME into a file).
+const assetsUsed = [...new Set([...tmpl.matchAll(/asset:\/\/([a-z-]+)/g)].map(m => m[1]))];
+assert(assetsUsed.length > 0, 'stylesheet uses SVG assets');
+for (const a of assetsUsed) {
+    const [ok, bytes] = GLib.file_get_contents(`extension/assets/${a}.svg`);
+    const svg = render(new TextDecoder().decode(bytes), s);
+    assert(ok && svg.startsWith('<svg') && !svg.includes('{{'), `asset ${a}.svg renders`);
+}
 assert(render('a{{primary@0.5}}', s).startsWith('argba('), 'alpha tokens become rgba()');
 assert(render('{{primary+on-primary@0.08}}', {primary: '#000000', 'on-primary': '#ffffff'}) === '#141414',
     'state layer mixes 8% of the layer over the base');
