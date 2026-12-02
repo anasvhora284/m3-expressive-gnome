@@ -4,8 +4,9 @@
 // Neighbouring tray buttons form one pill: the ends are round, the joints are tight.
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-const isTray = btn => !!btn?.child?.has_style_class_name?.('appindicator-box') ||
-    !!btn?.has_style_class_name?.('tray-icon');
+// App indicators keep their box as a plain child (not St.Button.child); old-style tray icons carry 'tray-icon'.
+const isTray = btn => !!btn?.has_style_class_name?.('tray-icon') ||
+    !!btn?.get_children?.().some(c => c.has_style_class_name?.('appindicator-box'));
 
 export class Tray {
     enable() {
