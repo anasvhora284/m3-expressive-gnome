@@ -33,10 +33,23 @@ app.connect('activate', () => {
     list.add(new Adw.ComboRow({title: 'Style', model: Gtk.StringList.new(['Tonal spot', 'Vibrant', 'Expressive'])}));
     page.add(list);
 
+    const nav = new Adw.PreferencesGroup({title: 'Navigation'});
+    const sidebar = new Gtk.ListBox({css_classes: ['navigation-sidebar'], selection_mode: Gtk.SelectionMode.SINGLE});
+    ['Recent', 'Starred', 'Home', 'Trash'].forEach(l => sidebar.append(new Gtk.Label({label: l, xalign: 0, margin_top: 10, margin_bottom: 10, margin_start: 10})));
+    sidebar.select_row(sidebar.get_row_at_index(1));
+    nav.add(sidebar);
+    const checks = new Gtk.Box({spacing: 16, margin_top: 12});
+    checks.append(new Gtk.CheckButton({label: 'Notify', active: true}));
+    const r1 = new Gtk.CheckButton({label: 'Light', active: true});
+    checks.append(r1);
+    checks.append(new Gtk.CheckButton({label: 'Dark', group: r1}));
+    nav.add(checks);
+    page.add(nav);
+
     const header = new Adw.HeaderBar({title_widget: new Adw.WindowTitle({title: 'M3 Expressive', subtitle: 'GTK4 / libadwaita'})});
     header.pack_end(new Gtk.MenuButton({icon_name: 'open-menu-symbolic'}));
     const view = new Adw.ToolbarView({content: page});
     view.add_top_bar(header);
-    new Adw.ApplicationWindow({application: app, content: view, default_width: 720, default_height: 780}).present();
+    new Adw.ApplicationWindow({application: app, content: view, default_width: 720, default_height: 1000}).present();
 });
 app.run([]);

@@ -159,6 +159,38 @@ scale > trough > slider {
 scale.horizontal > trough > slider { min-width: 4px; min-height: 44px; margin: -14px -2px; }
 scale.vertical > trough > slider { min-width: 44px; min-height: 4px; margin: -2px -14px; }
 
+/* Navigation: pill rows, selected one in the secondary container (M3 navigation drawer). */
+.navigation-sidebar > row, listview.navigation-sidebar > row, .sidebar-pane row {
+  border-radius: 999px;
+  margin: 2px 8px;
+  padding-left: 6px;
+}
+.navigation-sidebar > row:selected, listview.navigation-sidebar > row:selected, .sidebar-pane row:selected {
+  background-color: ${s['secondary-container']};
+  color: ${s['on-secondary-container']};
+  font-weight: 700;
+}
+list.rich-list > row:selected, list > row.activatable:selected { border-radius: 16px; }
+
+/* Checkboxes and radios. */
+check { border-radius: 8px; min-width: 20px; min-height: 20px; }
+radio { border-radius: 999px; min-width: 20px; min-height: 20px; }
+check:checked, radio:checked, check:indeterminate { background-color: ${s['primary']}; color: ${s['on-primary']}; border-color: ${s['primary']}; }
+
+/* Tabs and view switchers: pills. */
+tabbar tab, tabbox tab { border-radius: 999px; margin: 4px 2px; }
+tabbar tab:selected, tabbox tab:selected { background-color: ${s['secondary-container']}; color: ${s['on-secondary-container']}; }
+.view-switcher > button, viewswitcher button.toggle { border-radius: 999px; }
+.view-switcher > button:checked, viewswitcher button.toggle:checked { background-color: ${s['secondary-container']}; color: ${s['on-secondary-container']}; }
+.toolbar .toggle:checked, button.toggle:checked { background-color: ${s['secondary-container']}; color: ${s['on-secondary-container']}; }
+
+/* Dialogs and banners. */
+window.dialog.message, window.messagedialog, window.dialog { border-radius: 28px; }
+banner > revealer > widget { border-radius: 16px; }
+toast { border-radius: 999px; }
+.osd, .app-notification { border-radius: 20px; }
+scrollbar > range > trough > slider { border-radius: 999px; }
+searchbar > revealer > box { border-radius: 0 0 24px 24px; }
 progressbar > trough, progressbar > trough > progress { border-radius: 999px; }
 progressbar.horizontal > trough, progressbar.horizontal > trough > progress { min-height: 8px; }
 `;
