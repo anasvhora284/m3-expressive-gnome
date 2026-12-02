@@ -26,7 +26,10 @@ function expressiveFont(label, axes) {
         apply();
     return () => {
         label.disconnect(id);
-        label.clutter_text.set_font_description(null);
+        // Passing null is rejected; the next restyle restores the theme's font.
+        try {
+            label.clutter_text.set_font_description(label.get_theme_node().get_font());
+        } catch {} // label already destroyed
     };
 }
 

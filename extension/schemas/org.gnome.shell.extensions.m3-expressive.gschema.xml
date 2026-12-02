@@ -48,6 +48,10 @@
       <default>true</default>
       <summary>Color GTK3 and GTK4/libadwaita apps</summary>
     </key>
+    <key name="reload-apps" type="b">
+      <default>false</default>
+      <summary>Recolor already open apps right away (may briefly stall the desktop)</summary>
+    </key>
     <key name="gtk-shapes" type="b">
       <default>true</default>
       <summary>M3 Expressive shapes in GTK4/libadwaita apps (pill buttons, M3 switches and sliders)</summary>

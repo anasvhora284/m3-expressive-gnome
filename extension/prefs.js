@@ -160,6 +160,10 @@ export default class M3ExpressivePrefs extends ExtensionPreferences {
             'Pill buttons, M3 switches and sliders in GTK4 apps (GTK3 apps get colors only)');
         s.bind('theme-gtk', shapes, 'sensitive', Gio.SettingsBindFlags.GET);
         parts.add(shapes);
+        const reload = switchRow(s, 'reload-apps', 'Recolor open apps instantly',
+            'Off: apps pick up new colors when reopened. On: they update live, but the desktop may stall for a moment');
+        s.bind('theme-gtk', reload, 'sensitive', Gio.SettingsBindFlags.GET);
+        parts.add(reload);
         look.add(parts);
         window.add(look);
 

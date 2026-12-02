@@ -4,7 +4,7 @@ import GLib from 'gi://GLib';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Config from 'resource:///org/gnome/shell/misc/config.js';
 
-import {schemeFor, sourceFromImage, wallpaperPath, argbFromHex, hexFromArgb, FALLBACK_SOURCE} from './lib/color.js';
+import {schemeFor, wallpaperPath, argbFromHex, hexFromArgb, FALLBACK_SOURCE} from './lib/color.js';
 import {GtkTheme, gtkCss} from './lib/gtkTheme.js';
 import {ShellTheme} from './lib/shellTheme.js';
 import {Clock} from './lib/clock.js';
@@ -16,6 +16,7 @@ const SHELL_MAJOR = parseInt(Config.PACKAGE_VERSION, 10);
 export default class M3Expressive extends Extension {
     enable() {
         this._settings = this.getSettings();
+        this._cancel = new Gio.Cancellable();
         this._bg = new Gio.Settings({schema_id: 'org.gnome.desktop.background'});
         this._iface = new Gio.Settings({schema_id: 'org.gnome.desktop.interface'});
         this._gtk = new GtkTheme();
@@ -49,8 +50,29 @@ export default class M3Expressive extends Extension {
         });
     }
 
+    /** Runs the wallpaper analysis in a child process (it takes a second on 4K images). */
+    _analyze(path) {
+        return new Promise(resolve => {
+            try {
+                const proc = Gio.Subprocess.new(
+                    ['gjs', '-m', `${this.path}/lib/sourceWorker.js`, path],
+                    Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_SILENCE);
+                proc.communicate_utf8_async(null, this._cancel, (p, res) => {
+                    try {
+                        const [, out] = p.communicate_utf8_finish(res);
+                        resolve(/^#[0-9a-f]{6}$/i.test(out?.trim() ?? '') ? out.trim() : null);
+                    } catch {
+                        resolve(null);
+                    }
+                });
+            } catch {
+                resolve(null);
+            }
+        });
+    }
+
     /** Source color: custom, or the wallpaper's (cached by path + mtime so login stays fast). */
-    _source(darkApps) {
+    async _source(darkApps) {
         if (this._settings.get_string('color-source') === 'custom')
             return argbFromHex(this._settings.get_string('custom-color'));
         const path = wallpaperPath(this._bg, darkApps);
@@ -66,14 +88,21 @@ export default class M3Expressive extends Extension {
         const cached = this._settings.get_string('source-cache');
         if (cached.startsWith(key))
             return argbFromHex(cached.slice(key.length));
-        const argb = sourceFromImage(path) ?? argbFromHex(FALLBACK_SOURCE);
-        this._settings.set_string('source-cache', key + hexFromArgb(argb));
-        return argb;
+        const hex = await this._analyze(path);
+        if (!this._settings)
+            return null; // disabled while we waited
+        if (hex)
+            this._settings.set_string('source-cache', key + hex);
+        return argbFromHex(hex ?? FALLBACK_SOURCE);
     }
 
-    _refresh() {
+    async _refresh() {
         const darkApps = this._iface.get_string('color-scheme') === 'prefer-dark';
-        const source = this._source(darkApps);
+        const ticket = this._ticket = (this._ticket ?? 0) + 1;
+        const source = await this._source(darkApps);
+        // Disabled meanwhile, or a newer change (wallpaper slideshows) superseded this one.
+        if (source === null || ticket !== this._ticket || !this._settings)
+            return;
         const opts = {
             variant: this._settings.get_string('variant'),
             contrast: this._settings.get_double('contrast'),
@@ -118,7 +147,9 @@ export default class M3Expressive extends Extension {
      * if we're disabled mid-blink.
      */
     _reloadApps() {
-        if (this._blink)
+        // Off by default: on some setups (Ubuntu) the Shell reloads its whole theme when
+        // gtk-theme changes, which stalls the desktop for seconds.
+        if (this._blink || !this._settings.get_boolean('reload-apps'))
             return;
         const theme = this._iface.get_string('gtk-theme');
         this._blink = {theme};
@@ -131,6 +162,8 @@ export default class M3Expressive extends Extension {
     }
 
     disable() {
+        this._cancel?.cancel();
+        this._cancel = null;
         if (this._refreshId)
             GLib.source_remove(this._refreshId);
         this._refreshId = 0;
