@@ -49,7 +49,7 @@
       <summary>Color GTK3 and GTK4/libadwaita apps</summary>
     </key>
     <key name="icon-shape" type="s">
-      <choices><choice value="squircle"/><choice value="circle"/><choice value="rounded"/><choice value="square"/></choices>
+      <choices><choice value="squircle"/><choice value="circle"/><choice value="rounded"/><choice value="square"/><choice value="cookie"/><choice value="sunny"/><choice value="flower"/><choice value="clover"/></choices>
       <default>'squircle'</default>
       <summary>Shape of app icon tiles and folders in the overview</summary>
     </key>

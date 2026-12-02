@@ -7,7 +7,7 @@ import St from 'gi://St';
 
 import {render} from './render.js';
 
-export const ASSETS = ['toggle-on', 'toggle-off'];
+export const ASSETS = ['toggle-on', 'toggle-off', 'tile', 'tile-hover'];
 const read = path => new TextDecoder().decode(GLib.file_get_contents(path)[1]);
 
 export class ShellTheme {

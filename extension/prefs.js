@@ -4,7 +4,7 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Gtk from 'gi://Gtk';
 import {schemeFor, argbFromHex, FALLBACK_SOURCE} from './lib/color.js';
-import {ICON_SHAPES} from './lib/shapes.js';
+import {ICON_SHAPES, wavePath} from './lib/shapes.js';
 import {SCHEMES, position} from './lib/spring.js';
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
@@ -238,15 +238,29 @@ export default class M3ExpressivePrefs extends ExtensionPreferences {
         const shapes = new Adw.PreferencesPage({name: 'shapes', title: 'Shapes', icon_name: 'view-grid-symbolic'});
         shapes.add(hero('Shapes', 'The corners of your apps and folders, and the clock.'));
         const iconGroup = new Adw.PreferencesGroup({title: 'App icons and folders', description: 'Shown in the app grid and the overview.'});
-        const tiles = new Gtk.Box({spacing: 12, halign: Gtk.Align.CENTER, margin_top: 6, margin_bottom: 6});
+        const tiles = new Gtk.FlowBox({max_children_per_line: 4, min_children_per_line: 4, selection_mode: Gtk.SelectionMode.NONE, row_spacing: 8, column_spacing: 8, halign: Gtk.Align.CENTER, margin_top: 6, margin_bottom: 6});
         const shapeCss = new Gtk.CssProvider();
         shapeCss.load_from_string(Object.entries(ICON_SHAPES)
-            .map(([id, v]) => `.m3e-shape-${id} { border-radius: ${Math.round(Math.min(v.icon, 22) * (id === 'squircle' ? 0.65 : id === 'rounded' ? 0.6 : 1))}px; }`).join('\n'));
+            .filter(([, v]) => !v.wave).map(([id, v]) => `.m3e-shape-${id} { border-radius: ${Math.round(Math.min(v.icon, 22) * (id === 'squircle' ? 0.65 : id === 'rounded' ? 0.6 : 1))}px; }`).join('\n'));
         let shapeFirst = null;
         const shapeButtons = [];
         for (const [id, v] of Object.entries(ICON_SHAPES)) {
-            const preview = new Gtk.Box({css_classes: ['m3e-shape', `m3e-shape-${id}`], halign: Gtk.Align.CENTER, hexpand: false});
-            preview.get_style_context().add_provider(shapeCss, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
+            let preview;
+            if (v.wave) {
+                // Cut shapes can't be corner radii: draw the outline.
+                preview = new Gtk.DrawingArea({content_width: 44, content_height: 44, halign: Gtk.Align.CENTER});
+                const pts = wavePath(v.wave, 44).slice(1, -1).split('L').map(p => p.split(' ').map(Number));
+                preview.set_draw_func((area, cr) => {
+                    const c = area.get_color();
+                    pts.forEach(([x, y], i) => (i ? cr.lineTo(x, y) : cr.moveTo(x, y)));
+                    cr.closePath();
+                    cr.setSourceRGBA(c.red, c.green, c.blue, 0.85);
+                    cr.fill();
+                });
+            } else {
+                preview = new Gtk.Box({css_classes: ['m3e-shape', `m3e-shape-${id}`], halign: Gtk.Align.CENTER, hexpand: false});
+                preview.get_style_context().add_provider(shapeCss, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
+            }
             const col = new Gtk.Box({orientation: Gtk.Orientation.VERTICAL, spacing: 6, css_classes: ['m3e-shape-tile'], width_request: 96});
             col.append(preview);
             col.append(new Gtk.Label({label: v.label, css_classes: ['caption']}));

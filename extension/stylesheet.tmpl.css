@@ -358,23 +358,31 @@ StEntry StLabel.hint-text { color: {{on-surface-variant}}; }
   background-color: {{surface-container@0.82}};
   border-radius: 32px;
 }
-/* App icons sit on a tonal tile; on hover the tile morphs toward the "hover" shape. */
-#dash .dash-item-container .overview-icon,
-.app-well-app .overview-icon,
-.grid-search-result .overview-icon {
+/* App icons sit on a tonal tile; on hover the tile morphs toward the "hover" shape.
+ * Cut shapes (cookie, flower…) are an SVG tile image behind the icon. */
+.overview-tile, .app-well-app .overview-icon, .grid-search-result .overview-icon {
   border-radius: {{shape-icon}};
   transition-duration: 220ms;
 }
-.app-well-app .overview-icon { background-color: {{surface-container-high@0.55}}; padding: 8px; }
-#dash .dash-item-container .app-well-app .overview-icon { background-color: transparent; padding: 6px; }
-#dash .dash-item-container .app-well-app:hover .overview-icon,
-#dash .dash-item-container .show-apps:hover .overview-icon,
-.app-well-app:hover .overview-icon {
-  background-color: {{secondary-container}};
+.overview-tile {
+  background-color: {{tile-bg}};
+  background-image: {{tile-image}};
+  background-size: 114px 114px;
+}
+.overview-tile:hover, .overview-tile:focus, .overview-tile:selected {
+  background-color: {{tile-bg-hover}};
+  background-image: {{tile-image-hover}};
   border-radius: {{shape-hover}};
 }
-#dash .dash-item-container .app-well-app:active .overview-icon,
-.app-well-app:active .overview-icon { background-color: {{secondary-container+on-secondary-container@0.12}}; }
+.overview-tile:active { background-color: {{tile-bg-active}}; }
+#dash .dash-background { border-radius: 32px; }
+#dash .dash-item-container .overview-tile, #dash .dash-item-container .overview-icon {
+  background-image: none; background-color: transparent; border-radius: 22px;
+}
+#dash .dash-item-container .app-well-app:hover .overview-icon,
+#dash .dash-item-container .show-apps:hover .overview-icon,
+#dash .dash-item-container .overview-tile:hover { background-color: {{secondary-container}}; }
+#dash .dash-item-container .app-well-app:active .overview-icon { background-color: {{secondary-container+on-secondary-container@0.12}}; }
 .app-well-app .overview-label { font-weight: 500; color: {{on-surface}}; }
 
 /* Folders: big tonal tiles. */

@@ -122,7 +122,7 @@ export default class M3Expressive extends Extension {
 
         // GNOME 46's Shell is always dark, so the Shell always gets the dark scheme.
         if (this._settings.get_boolean('theme-shell')) {
-            this._shell.apply({...schemeFor(source, {...opts, dark: true}), ...shapeTokens(this._settings.get_string('icon-shape'))});
+            this._shell.apply((scheme => ({...scheme, ...shapeTokens(this._settings.get_string('icon-shape'), scheme)}))(schemeFor(source, {...opts, dark: true})));
             this._sliders.enable();
             this._osd.enable();
             this._tray.enable();

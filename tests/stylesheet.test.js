@@ -13,7 +13,7 @@ for (const variant of Object.keys(VARIANTS)) {
 }
 const s = {...schemeFor(argbFromHex('#3f7ea8'), {dark: true}), ...shapeTokens('circle')};
 for (const name of Object.keys(ICON_SHAPES))
-    assert(!render(tmpl, {...s, ...shapeTokens(name)}).includes('{{'), `shape ${name} renders`);
+    assert(!render(tmpl, {...s, ...shapeTokens(name, s)}).includes('{{'), `shape ${name} renders`);
 
 // Every asset the stylesheet points at exists and renders (shellTheme.js turns asset://NAME into a file).
 const assetsUsed = [...new Set([...tmpl.matchAll(/asset:\/\/([a-z-]+)/g)].map(m => m[1]))];
