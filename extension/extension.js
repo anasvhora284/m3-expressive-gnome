@@ -104,7 +104,14 @@ export default class M3Expressive extends Extension {
     async _refresh() {
         const darkApps = this._iface.get_string('color-scheme') === 'prefer-dark';
         const ticket = this._ticket = (this._ticket ?? 0) + 1;
-        const source = await this._source(darkApps);
+        let source;
+        try {
+            source = await this._source(darkApps);
+        } catch (e) {
+            if (!e.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED))
+                console.error(e);
+            return; // cancelled by disable or a newer change
+        }
         // Disabled meanwhile, or a newer change (wallpaper slideshows) superseded this one.
         if (source === null || ticket !== this._ticket || !this._settings)
             return;

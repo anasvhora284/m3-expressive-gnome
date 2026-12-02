@@ -15,8 +15,8 @@ export class Tray {
             const box = Main.panel[name];
             if (!box)
                 continue;
-            this._ids.push([box, box.connect('actor-added', () => this._scan())],
-                [box, box.connect('actor-removed', () => this._scan())]);
+            this._ids.push([box, box.connect('child-added', () => this._scan())],
+                [box, box.connect('child-removed', () => this._scan())]);
         }
         this._scan();
     }
