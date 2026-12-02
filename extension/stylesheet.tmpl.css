@@ -482,15 +482,19 @@ StEntry StLabel.hint-text { color: {{on-surface-variant}}; }
 }
 .toggle-switch:checked { background-image: url("asset://toggle-on"); }
 
-/* ───────────── System tray (app indicators): uniform round chips ───────────── */
+/* ───────────── System tray (app indicators): one pill ─────────────
+ * m3e-tray-first / -last are set by lib/tray.js on the ends of each run of icons. */
 
 #panel .panel-button.m3e-tray {
-  min-width: 32px;
+  min-width: 34px;
   min-height: 32px;
-  padding: 0;
-  margin: 4px 2px;
-  border-radius: 999px;
+  padding: 0 4px;
+  margin: 4px 0;
+  border-radius: 6px;
 }
+#panel .panel-button.m3e-tray-first { margin-left: 3px; padding-left: 8px; border-radius: 999px 6px 6px 999px; }
+#panel .panel-button.m3e-tray-last { margin-right: 3px; padding-right: 8px; border-radius: 6px 999px 999px 6px; }
+#panel .panel-button.m3e-tray-first.m3e-tray-last { border-radius: 999px; padding: 0 4px; }
 #panel .panel-button.m3e-tray:hover { background-color: {{surface-container-high+on-surface@0.12}}; }
 #panel .panel-button.m3e-tray:active, #panel .panel-button.m3e-tray:checked { background-color: {{secondary-container}}; }
 #panel .panel-button.m3e-tray .system-status-icon, #panel .panel-button.m3e-tray .appindicator-icon { icon-size: 18px; }

@@ -1,6 +1,7 @@
 // Tidies app indicators (the "system tray"): every tray button gets the m3e-tray class so
 // the stylesheet can make them uniform round chips. GNOME's panel gives us no hook for
 // this, so we tag buttons as they appear, wherever the user's tray extension puts them.
+// Neighbouring tray buttons form one pill: the ends are round, the joints are tight.
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 const isTray = btn => !!btn?.child?.has_style_class_name?.('appindicator-box') ||
@@ -14,20 +15,39 @@ export class Tray {
             const box = Main.panel[name];
             if (!box)
                 continue;
-            this._ids.push([box, box.connect('actor-added', () => this._scan())]);
+            this._ids.push([box, box.connect('actor-added', () => this._scan())],
+                [box, box.connect('actor-removed', () => this._scan())]);
         }
         this._scan();
     }
 
     _scan() {
-        for (const name of ['_leftBox', '_centerBox', '_rightBox']) {
-            for (const bin of Main.panel[name]?.get_children() ?? []) {
-                const btn = bin.child ?? bin;
-                if (!this._tagged.has(btn) && isTray(btn)) {
+        const BOXES = ['_leftBox', '_centerBox', '_rightBox'];
+        for (const name of BOXES) {
+            const buttons = (Main.panel[name]?.get_children() ?? []).map(bin => bin.child ?? bin);
+            // Runs of consecutive tray buttons share one pill.
+            let run = [];
+            const close = () => {
+                run.forEach((btn, i) => {
+                    for (const c of ['m3e-tray-first', 'm3e-tray-last'])
+                        btn.remove_style_class_name(c);
+                    if (i === 0)
+                        btn.add_style_class_name('m3e-tray-first');
+                    if (i === run.length - 1)
+                        btn.add_style_class_name('m3e-tray-last');
+                });
+                run = [];
+            };
+            for (const btn of buttons) {
+                if (isTray(btn)) {
                     btn.add_style_class_name('m3e-tray');
                     this._tagged.add(btn);
+                    run.push(btn);
+                } else {
+                    close();
                 }
             }
+            close();
         }
     }
 
@@ -36,7 +56,8 @@ export class Tray {
             box.disconnect(id);
         for (const btn of this._tagged ?? []) {
             try {
-                btn.remove_style_class_name('m3e-tray');
+                for (const c of ['m3e-tray', 'm3e-tray-first', 'm3e-tray-last'])
+                    btn.remove_style_class_name(c);
             } catch {} // already destroyed
         }
         this._ids = [];
