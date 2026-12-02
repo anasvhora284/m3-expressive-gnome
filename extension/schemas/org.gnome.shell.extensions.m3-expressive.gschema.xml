@@ -48,6 +48,10 @@
       <default>true</default>
       <summary>Color GTK3 and GTK4/libadwaita apps</summary>
     </key>
+    <key name="gtk-shapes" type="b">
+      <default>true</default>
+      <summary>M3 Expressive shapes in GTK4/libadwaita apps (pill buttons, M3 switches and sliders)</summary>
+    </key>
     <key name="motion" enum="org.gnome.shell.extensions.m3-expressive.motion">
       <default>'expressive'</default>
       <summary>Animation style</summary>

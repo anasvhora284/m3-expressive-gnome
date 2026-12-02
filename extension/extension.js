@@ -31,7 +31,7 @@ export default class M3Expressive extends Extension {
             [this._bg, this._bg.connect('changed::picture-uri', () => this._queueRefresh())],
             [this._bg, this._bg.connect('changed::picture-uri-dark', () => this._queueRefresh())],
             [this._iface, this._iface.connect('changed::color-scheme', () => this._queueRefresh())],
-            ...['color-source', 'custom-color', 'variant', 'contrast', 'theme-shell', 'theme-gtk']
+            ...['color-source', 'custom-color', 'variant', 'contrast', 'theme-shell', 'theme-gtk', 'gtk-shapes']
                 .map(k => [this._settings, this._settings.connect(`changed::${k}`, () => this._queueRefresh())]),
         ];
         this._lastGtk = null;
@@ -92,7 +92,8 @@ export default class M3Expressive extends Extension {
             const scheme = schemeFor(source, {...opts, dark: darkApps});
             const cssVars = SHELL_MAJOR >= 47; // libadwaita 1.6 / GTK 4.16
             const css3 = gtkCss(scheme, {gtk: 3, dark: darkApps, cssVars});
-            const css4 = gtkCss(scheme, {gtk: 4, dark: darkApps, cssVars});
+            const shapes = this._settings.get_boolean('gtk-shapes');
+            const css4 = gtkCss(scheme, {gtk: 4, dark: darkApps, cssVars, shapes});
             if (css3 + css4 !== this._lastGtk) {
                 this._gtk.apply(3, css3);
                 this._gtk.apply(4, css4);

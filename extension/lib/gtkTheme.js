@@ -97,10 +97,79 @@ function legacyGtk3(s) {
 }
 
 /**
- * @param {Object<string,string>} s M3 scheme (kebab-case roles)
- * @param {{gtk: 3|4, dark: boolean, cssVars: boolean}} o cssVars: libadwaita >= 1.6 (GNOME 47+)
+ * M3 Expressive shapes for GTK4/libadwaita. User CSS outranks the theme regardless of
+ * specificity, so every general rule that would break a layout is reset right after it
+ * (linked groups keep tight inner corners, like M3E split buttons).
  */
-export function gtkCss(s, {gtk, dark, cssVars}) {
+export function adwShapes(s) {
+    return `
+button.text-button, button.image-text-button, button.suggested-action, button.destructive-action,
+button.pill, menubutton > button.text-button, dropdown > button { border-radius: 999px; }
+button.image-button, button.circular { border-radius: 999px; }
+.linked:not(.vertical) > button, .linked:not(.vertical) > menubutton > button,
+.linked:not(.vertical) > dropdown > button, .linked:not(.vertical) > entry,
+.linked:not(.vertical) > spinbutton { border-radius: 6px; }
+.linked:not(.vertical) > button:first-child, .linked:not(.vertical) > :first-child > button,
+.linked:not(.vertical) > entry:first-child { border-top-left-radius: 999px; border-bottom-left-radius: 999px; }
+.linked:not(.vertical) > button:last-child, .linked:not(.vertical) > :last-child > button,
+.linked:not(.vertical) > entry:last-child { border-top-right-radius: 999px; border-bottom-right-radius: 999px; }
+.linked.vertical > * { border-radius: 6px; }
+.linked.vertical > :first-child { border-top-left-radius: 16px; border-top-right-radius: 16px; }
+.linked.vertical > :last-child { border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; }
+
+entry, spinbutton, searchbar entry { border-radius: 12px; }
+popover > contents { border-radius: 20px; }
+popover.menu > contents { border-radius: 16px; }
+popover.menu modelbutton { border-radius: 12px; }
+.card { border-radius: 20px; }
+.boxed-list, list.boxed-list { border-radius: 20px; }
+.boxed-list > row:first-child { border-top-left-radius: 20px; border-top-right-radius: 20px; }
+.boxed-list > row:last-child { border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+
+/* Switch: tall outlined track; the handle is the same box in both states (no layout
+   shift) and grows from 16 to 24px by giving up its transparent border. */
+switch {
+  border-radius: 999px;
+  padding: 2px;
+  border: 2px solid ${s['outline']};
+  background-color: ${s['surface-container-highest']};
+}
+switch:checked { border-color: ${s['primary']}; background-color: ${s['primary']}; }
+switch > slider {
+  min-width: 24px; min-height: 24px;
+  border: 4px solid transparent;
+  background-clip: padding-box;
+  background-color: ${s['outline']};
+  box-shadow: none;
+  transition: all 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+switch:checked > slider { border-width: 0; background-color: ${s['on-primary']}; }
+switch:disabled { opacity: 0.38; }
+
+/* Slider: thick track, tall bar handle. */
+scale.horizontal > trough { min-height: 16px; border-radius: 999px; }
+scale.vertical > trough { min-width: 16px; border-radius: 999px; }
+scale > trough > highlight { border-radius: 999px; }
+scale > trough > slider {
+  border-radius: 2px;
+  background-color: ${s['primary']};
+  box-shadow: none;
+  border: none;
+}
+scale.horizontal > trough > slider { min-width: 4px; min-height: 44px; margin: -14px -2px; }
+scale.vertical > trough > slider { min-width: 44px; min-height: 4px; margin: -2px -14px; }
+
+progressbar > trough, progressbar > trough > progress { border-radius: 999px; }
+progressbar.horizontal > trough, progressbar.horizontal > trough > progress { min-height: 8px; }
+`;
+}
+
+/**
+ * @param {Object<string,string>} s M3 scheme (kebab-case roles)
+ * @param {{gtk: 3|4, dark: boolean, cssVars: boolean, shapes?: boolean}} o
+ *   cssVars: libadwaita >= 1.6 (GNOME 47+); shapes: M3 shapes (GTK4 only)
+ */
+export function gtkCss(s, {gtk, dark, cssVars, shapes = false}) {
     const named = {...adwColors(s, dark), ...(gtk === 3 ? legacyGtk3(s) : {})};
     let css = Object.entries(named).map(([k, v]) => `@define-color ${k} ${v};`).join('\n');
     if (gtk === 4 && cssVars) {
@@ -109,6 +178,8 @@ export function gtkCss(s, {gtk, dark, cssVars}) {
             .map(([k, v]) => `  --${k.replace(/_/g, '-')}: ${v};`).join('\n');
         css += `\n:root {\n${vars}\n}`;
     }
+    if (gtk === 4 && shapes)
+        css += adwShapes(s);
     return css;
 }
 

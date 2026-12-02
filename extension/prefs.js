@@ -1,6 +1,7 @@
 import Adw from 'gi://Adw';
 import Gdk from 'gi://Gdk';
 import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
 import Gtk from 'gi://Gtk';
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
@@ -46,6 +47,31 @@ function switchRow(settings, key, title, subtitle = '') {
     return row;
 }
 
+/** Installed icon themes (folders with an index.theme that has icon directories), sorted. */
+function iconThemes() {
+    const dirs = [GLib.build_filenamev([GLib.get_home_dir(), '.icons']),
+        ...[GLib.get_user_data_dir(), ...GLib.get_system_data_dirs()].map(d => GLib.build_filenamev([d, 'icons']))];
+    const found = new Set();
+    for (const dir of dirs) {
+        let children;
+        try {
+            children = Gio.File.new_for_path(dir).enumerate_children('standard::name', Gio.FileQueryInfoFlags.NONE, null);
+        } catch {
+            continue;
+        }
+        for (const info of children) {
+            const name = info.get_name();
+            const index = new GLib.KeyFile();
+            try {
+                index.load_from_file(GLib.build_filenamev([dir, name, 'index.theme']), GLib.KeyFileFlags.NONE);
+                if (index.get_string('Icon Theme', 'Directories') && name !== 'default' && name !== 'hicolor')
+                    found.add(name);
+            } catch {}
+        }
+    }
+    return [...found].sort((a, b) => a.localeCompare(b));
+}
+
 export default class M3ExpressivePrefs extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const s = this.getSettings();
@@ -83,15 +109,34 @@ export default class M3ExpressivePrefs extends ExtensionPreferences {
         colors.add(customRow);
         colors.add(choiceRow(s, 'variant', 'Style', VARIANTS));
 
-        const contrast = new Adw.SpinRow({
-            title: 'Contrast',
-            subtitle: '-1 softer, 0 standard, 1 highest',
-            digits: 1,
-            adjustment: new Gtk.Adjustment({lower: -1, upper: 1, step_increment: 0.5}),
+        // Android's three contrast levels.
+        const LEVELS = [[0, 'Standard'], [0.5, 'Medium'], [1, 'High']];
+        const contrast = new Adw.ComboRow({title: 'Contrast', model: Gtk.StringList.new(LEVELS.map(l => l[1]))});
+        const syncContrast = () => {
+            const v = s.get_double('contrast');
+            contrast.selected = LEVELS.reduce((best, l, i) =>
+                Math.abs(l[0] - v) < Math.abs(LEVELS[best][0] - v) ? i : best, 0);
+        };
+        syncContrast();
+        contrast.connect('notify::selected', () => {
+            if (s.get_double('contrast') !== LEVELS[contrast.selected][0])
+                s.set_double('contrast', LEVELS[contrast.selected][0]);
         });
-        s.bind('contrast', contrast, 'value', Gio.SettingsBindFlags.DEFAULT);
+        const contrastId = s.connect('changed::contrast', syncContrast);
+        contrast.connect('destroy', () => s.disconnect(contrastId));
         colors.add(contrast);
         look.add(colors);
+
+        // ── Icons: GNOME's own icon theme setting, offered here so the look is set in one place.
+        const icons = new Adw.PreferencesGroup({title: 'Icons'});
+        const iface = new Gio.Settings({schema_id: 'org.gnome.desktop.interface'});
+        const themes = iconThemes();
+        const current = iface.get_string('icon-theme');
+        if (!themes.includes(current))
+            themes.unshift(current);
+        icons.add(choiceRow(iface, 'icon-theme', 'Icon theme',
+            themes.map(t => [t, t, t === 'Adwaita' ? 'GNOME default' : ''])));
+        look.add(icons);
 
         // ── Clock
         const clock = new Adw.PreferencesGroup({title: 'Clock'});
@@ -111,6 +156,10 @@ export default class M3ExpressivePrefs extends ExtensionPreferences {
         parts.add(switchRow(s, 'theme-shell', 'GNOME Shell', 'Top bar, Quick Settings, menus, notifications, overview'));
         parts.add(switchRow(s, 'theme-gtk', 'Apps (GTK3 and GTK4)',
             'Adds a marked block to your gtk.css; your own content is never touched'));
+        const shapes = switchRow(s, 'gtk-shapes', 'App shapes',
+            'Pill buttons, M3 switches and sliders in GTK4 apps (GTK3 apps get colors only)');
+        s.bind('theme-gtk', shapes, 'sensitive', Gio.SettingsBindFlags.GET);
+        parts.add(shapes);
         look.add(parts);
         window.add(look);
 
