@@ -8,21 +8,23 @@ import Meta from 'gi://Meta';
 import St from 'gi://St';
 import * as BoxPointer from 'resource:///org/gnome/shell/ui/boxpointer.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import {OsdWindow} from 'resource:///org/gnome/shell/ui/osdWindow.js';
 import {SCHEMES} from './spring.js';
 
 const NOT_PROPS = new Set(['duration', 'delay', 'mode', 'repeatCount', 'autoReverse',
     'animationRequired', 'onComplete', 'onStopped']);
 const SPATIAL = new Set(['scale-x', 'scale-y', 'translation-x', 'translation-y', 'x', 'y', 'width', 'height']);
 
-/** Which spring token an ease() on this actor should use, or null to leave it alone. */
+/**
+ * Which spring token an ease() on this actor should use, or null to leave it alone.
+ * Only JS-side checks: GNOME sometimes eases actors that were just destroyed, and
+ * calling into those logs "already disposed" warnings.
+ */
 function tokenFor(actor) {
     if (actor instanceof Meta.WindowActor)
         return 'spatial';
-    if (actor instanceof BoxPointer.BoxPointer)
-        return 'fastSpatial';
-    if (actor === Main.messageTray?._bannerBin)
-        return 'fastSpatial';
-    if (actor.has_style_class_name?.('osd-window'))
+    if (actor instanceof BoxPointer.BoxPointer || actor instanceof OsdWindow ||
+        actor === Main.messageTray?._bannerBin)
         return 'fastSpatial';
     return null;
 }

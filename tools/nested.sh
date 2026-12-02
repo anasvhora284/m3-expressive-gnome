@@ -74,6 +74,18 @@ run)
     mkdir -p "$ROOT"/{config,data/gnome-shell/extensions,cache,state}
     ln -sfn "$REPO/extension" "$ROOT/data/gnome-shell/extensions/$UUID"
     ln -sfn "$REPO/tools/dev-unsafe@m3e" "$ROOT/data/gnome-shell/extensions/dev-unsafe@m3e"
+    # M3E_MIRROR=1: reproduce the real desktop (its extensions, their settings, themes) to
+    # check how we sit next to them. Daemons that would clash with the real session stay out.
+    rm -f "$ROOT/mirror.ini"
+    if [ -n "${M3E_MIRROR:-}" ]; then
+        real_ext="${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions"
+        for d in "$real_ext"/*; do
+            case "$(basename "$d")" in "$UUID"|gsconnect@*|GPaste@*|x11gestures@*) continue ;; esac
+            ln -sfn "$d" "$ROOT/data/gnome-shell/extensions/$(basename "$d")"
+        done
+        ln -sfn "${XDG_DATA_HOME:-$HOME/.local/share}/icons" "$ROOT/data/icons"
+        dconf dump /org/gnome/ > "$ROOT/mirror.ini"   # read-only copy, loaded into the private db
+    fi
     # Fonts: fontconfig looks in $XDG_DATA_HOME/fonts, so share the real (read-only) one.
     ln -sfn "${XDG_DATA_HOME:-$HOME/.local/share}/fonts" "$ROOT/data/fonts"
     glib-compile-schemas "$REPO/extension/schemas"
@@ -85,10 +97,19 @@ ROOT=$ROOT; env_for_session
 case "\$XDG_CONFIG_HOME" in "$ROOT"/*) ;; *) echo "refusing: XDG_CONFIG_HOME not isolated" >&2; exit 1;; esac
 echo "NESTED_WAYLAND=m3e-nested-0" > \$ROOT/session.env
 echo "DBUS_SESSION_BUS_ADDRESS=\$DBUS_SESSION_BUS_ADDRESS" >> \$ROOT/session.env
-gsettings set org.gnome.shell enabled-extensions "['$UUID', 'dev-unsafe@m3e']"
-gsettings set org.gnome.shell disable-user-extensions false
+if [ -f "\$ROOT/mirror.ini" ]; then
+    dconf load /org/gnome/ < "\$ROOT/mirror.ini"
+    gsettings set org.gnome.shell enabled-extensions "\$(gsettings get org.gnome.shell enabled-extensions | sed "s/]\$/, 'dev-unsafe@m3e']/")"
+else
+    gsettings set org.gnome.shell enabled-extensions "['$UUID', 'dev-unsafe@m3e']"
+fi
 # Desktop icons would show the real ~/Desktop in screenshots; M3E_DISABLE adds more (e.g. the Ubuntu dock).
-gsettings set org.gnome.shell disabled-extensions "['ding@rastersoft.com'\${M3E_DISABLE:+, \$M3E_DISABLE}]"
+# Appended to whatever is there (the mirrored list keeps the real desktop's choices).
+dis=\$(gsettings get org.gnome.shell disabled-extensions); dis=\${dis#@as }
+add="'ding@rastersoft.com'\${M3E_DISABLE:+, \$M3E_DISABLE}"
+[ "\$dis" = "[]" ] && dis="[\$add]" || dis="\${dis%]}, \$add]"
+gsettings set org.gnome.shell disabled-extensions "\$dis"
+gsettings set org.gnome.shell disable-user-extensions false
 gsettings set org.gnome.desktop.interface color-scheme prefer-dark
 gsettings set org.gnome.desktop.background picture-uri "\${M3E_WALL:-$(gsettings get org.gnome.desktop.background picture-uri | tr -d "'")}"
 gsettings set org.gnome.desktop.background picture-uri-dark "\${M3E_WALL:-$(gsettings get org.gnome.desktop.background picture-uri-dark | tr -d "'")}"
