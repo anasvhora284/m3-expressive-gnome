@@ -19,12 +19,14 @@ GTK apps. One extension, no sudo, and it steps aside cleanly when you turn it of
 - **The Shell, M3 Expressive.** See-through top bar with pill chips, a heavy wide clock
   (Google Sans Flex) on the left, Quick Settings with a big clock, pill tiles, split
   buttons and the thick M3E slider, plus calendar, menus, notifications, volume and
-  brightness pop-ups, overview, search, dialogs and switches.
+  brightness pop-ups, overview, search, dialogs, switches, a grouped system-tray pill and
+  the lock screen.
 - **Spring motion.** Menus, Quick Settings, notifications, pop-ups and windows move on
   M3 Expressive springs (Expressive bounces, Standard doesn't). Turned off by
   GNOME's *Reduce animation*.
 - **Apps that match.** GTK4/libadwaita apps get the same colors and M3 shapes: pill
-  buttons, M3 switches and sliders, rounder lists and popovers. GTK3 apps get the
+  buttons, M3 switches and sliders, segmented list cards (Settings, preferences) and
+  rounder popovers. GTK3 apps get the
   colors. Light and dark follow GNOME's style setting.
 - **Icons.** Pick any installed icon theme from the same settings window.
 

@@ -498,3 +498,21 @@ StEntry StLabel.hint-text { color: {{on-surface-variant}}; }
 #panel .panel-button.m3e-tray:hover { background-color: {{surface-container-high+on-surface@0.12}}; }
 #panel .panel-button.m3e-tray:active, #panel .panel-button.m3e-tray:checked { background-color: {{secondary-container}}; }
 #panel .panel-button.m3e-tray .system-status-icon, #panel .panel-button.m3e-tray .appindicator-icon { icon-size: 18px; }
+
+/* ───────────── Lock screen ───────────── */
+
+.unlock-dialog-clock-time { font-size: 96px; font-weight: 800; letter-spacing: -2px; color: {{on-surface}}; }
+.unlock-dialog-clock-date { font-size: 20px; font-weight: 600; color: {{on-surface-variant}}; }
+.unlock-dialog-clock-hint { color: {{on-surface-variant}}; }
+.unlock-dialog .login-dialog-prompt-entry, .login-dialog-prompt-entry {
+  border-radius: 999px;
+  background-color: {{surface-container-highest}};
+  color: {{on-surface}};
+  caret-color: {{primary}};
+  padding: 10px 20px;
+  border: none;
+  box-shadow: none;
+}
+.unlock-dialog .login-dialog-prompt-entry:focus, .login-dialog-prompt-entry:focus { box-shadow: inset 0 0 0 2px {{primary}}; }
+.unlock-dialog .login-dialog-prompt-layout .button, .login-dialog .button { border-radius: 999px; }
+.unlock-dialog .login-dialog-message { color: {{on-surface-variant}}; }
