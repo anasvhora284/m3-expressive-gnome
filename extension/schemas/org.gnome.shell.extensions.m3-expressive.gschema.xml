@@ -65,6 +65,11 @@
       <default>'expressive'</default>
       <summary>Animation style</summary>
     </key>
+    <key name="slider-size" type="s">
+      <choices><choice value="thin"/><choice value="medium"/><choice value="thick"/></choices>
+      <default>'thin'</default>
+      <summary>Thickness of the Quick Settings sliders</summary>
+    </key>
     <key name="heavy-clock" type="b">
       <default>true</default>
       <summary>Use the heavy, wide expressive clock</summary>

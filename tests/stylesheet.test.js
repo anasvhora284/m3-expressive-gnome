@@ -2,18 +2,18 @@
 import GLib from 'gi://GLib';
 import {render} from '../extension/lib/render.js';
 import {schemeFor, argbFromHex, VARIANTS} from '../extension/lib/color.js';
-import {ICON_SHAPES, shapeTokens} from '../extension/lib/shapes.js';
+import {ICON_SHAPES, shapeTokens, sliderTokens, SLIDER_SIZES} from '../extension/lib/shapes.js';
 import {assert, done} from './assert.js';
 
 const tmpl = new TextDecoder().decode(GLib.file_get_contents('extension/stylesheet.tmpl.css')[1]);
 for (const variant of Object.keys(VARIANTS)) {
-    const css = render(tmpl, {...schemeFor(argbFromHex('#3f7ea8'), {variant, dark: true}), ...shapeTokens('squircle')});
+    const css = render(tmpl, {...schemeFor(argbFromHex('#3f7ea8'), {variant, dark: true}), ...shapeTokens('squircle'), ...sliderTokens('thick')});
     assert(!css.includes('{{'), `${variant}: every token rendered`);
     assert(css.split('{').length === css.split('}').length, `${variant}: braces balanced`);
 }
-const s = {...schemeFor(argbFromHex('#3f7ea8'), {dark: true}), ...shapeTokens('circle')};
+const s = {...schemeFor(argbFromHex('#3f7ea8'), {dark: true}), ...shapeTokens('circle'), ...sliderTokens('thin')};
 for (const name of Object.keys(ICON_SHAPES))
-    assert(!render(tmpl, {...s, ...shapeTokens(name, s)}).includes('{{'), `shape ${name} renders`);
+    assert(!render(tmpl, {...s, ...shapeTokens(name, s), ...sliderTokens('medium')}).includes('{{'), `shape ${name} renders`);
 
 // Every asset the stylesheet points at exists and renders (shellTheme.js turns asset://NAME into a file).
 const assetsUsed = [...new Set([...tmpl.matchAll(/asset:\/\/([a-z-]+)/g)].map(m => m[1]))];

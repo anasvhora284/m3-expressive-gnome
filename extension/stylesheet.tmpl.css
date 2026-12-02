@@ -106,8 +106,8 @@
  * The handle radius is half the bar width so GNOME's pointer math matches the drawing. */
 
 .slider {
-  height: 40px;
-  -barlevel-height: 16px;
+  height: {{slider-area}};
+  -barlevel-height: {{slider-track}};
   -barlevel-background-color: {{secondary-container}};
   -barlevel-border-width: 0;
   -barlevel-active-background-color: {{primary}};
@@ -136,7 +136,7 @@
 .quick-toggle, .quick-menu-toggle { min-width: 13em; max-width: 13em; }
 .quick-menu-toggle .quick-toggle { min-width: auto; max-width: auto; }
 .quick-toggle {
-  border-radius: 999px;
+  border-radius: 16px; /* squarer when off, a full pill when on: the tile morphs */
   min-height: 56px;
   background-color: {{surface-container-highest}};
   color: {{on-surface}};
@@ -146,7 +146,7 @@
 .quick-toggle:hover { background-color: {{surface-container-highest+on-surface@0.08}}; }
 .quick-toggle:active { background-color: {{surface-container-highest+on-surface@0.12}}; }
 .quick-toggle:checked,
-.quick-toggle:checked:focus { background-color: {{primary}}; color: {{on-primary}}; }
+.quick-toggle:checked:focus { background-color: {{primary}}; color: {{on-primary}}; border-radius: 999px; }
 .quick-toggle:checked:hover { background-color: {{primary+on-primary@0.08}}; color: {{on-primary}}; }
 .quick-toggle:checked:active { background-color: {{primary+on-primary@0.12}}; color: {{on-primary}}; }
 .quick-toggle:insensitive { color: {{on-surface@0.38}}; }
@@ -524,3 +524,35 @@ StEntry StLabel.hint-text { color: {{on-surface-variant}}; }
 .unlock-dialog .login-dialog-prompt-entry:focus, .login-dialog-prompt-entry:focus { box-shadow: inset 0 0 0 2px {{primary}}; }
 .unlock-dialog .login-dialog-prompt-layout .button, .login-dialog .button { border-radius: 999px; }
 .unlock-dialog .login-dialog-message { color: {{on-surface-variant}}; }
+
+/* ───────────── Screenshot UI: a floating toolbar ───────────── */
+
+.screenshot-ui-panel {
+  background-color: {{surface-container-high@0.92}};
+  border-radius: 999px;
+  padding: 8px 12px;
+  spacing: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+.screenshot-ui-type-button, .screenshot-ui-show-pointer-button {
+  background-color: transparent;
+  color: {{on-surface-variant}};
+  border-radius: 999px;
+  border: none;
+  box-shadow: none;
+}
+.screenshot-ui-type-button:hover, .screenshot-ui-show-pointer-button:hover { background-color: {{on-surface@0.08}}; }
+.screenshot-ui-type-button:checked, .screenshot-ui-show-pointer-button:checked {
+  background-color: {{secondary-container}};
+  color: {{on-secondary-container}};
+}
+.screenshot-ui-capture-button {
+  border-radius: 999px;
+  background-color: {{primary}};
+  border: none;
+  box-shadow: none;
+}
+.screenshot-ui-capture-button .screenshot-ui-capture-button-circle { background-color: {{on-primary}}; border-radius: 999px; }
+.screenshot-ui-shot-cast-container { background-color: {{surface-container-highest}}; border-radius: 999px; }
+.screenshot-ui-shot-cast-button { border-radius: 999px; }
+.screenshot-ui-shot-cast-button:checked { background-color: {{primary}}; color: {{on-primary}}; }

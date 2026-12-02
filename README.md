@@ -28,6 +28,9 @@ GTK apps. One extension, no sudo, and it steps aside cleanly when you turn it of
   buttons, M3 switches and sliders, segmented list cards (Settings, preferences) and
   rounder popovers. GTK3 apps get the
   colors. Light and dark follow GNOME's style setting.
+- **Shapes.** App-grid icons on squircle, circle, rounded, square, or cut shapes (cookie,
+  sunny, flower, clover); Quick Settings tiles morph when toggled; slider thickness is
+  adjustable; the screenshot tool becomes a floating toolbar.
 - **Icons.** Pick any installed icon theme from the same settings window.
 
 ![Preferences](docs/screenshots/preferences.png)

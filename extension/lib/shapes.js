@@ -46,3 +46,14 @@ export function shapeTokens(name, scheme = {}) {
         'tile-bg-active': cut ? 'transparent' : (scheme['secondary-container'] ?? '#000000'),
     };
 }
+
+/** Quick Settings slider thickness presets (M3 Expressive XS / S / M): track and drawing-area height in px. */
+export const SLIDER_SIZES = {
+    thin: {label: 'Thin', track: 16, area: 40},
+    medium: {label: 'Medium', track: 24, area: 48},
+    thick: {label: 'Thick', track: 40, area: 60},
+};
+export const sliderTokens = name => {
+    const z = SLIDER_SIZES[name] ?? SLIDER_SIZES.thin;
+    return {'slider-track': `${z.track}px`, 'slider-area': `${z.area}px`};
+};

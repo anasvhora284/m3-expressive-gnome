@@ -278,6 +278,14 @@ export default class M3ExpressivePrefs extends ExtensionPreferences {
         iconGroup.add(tiles);
         shapes.add(iconGroup);
 
+        const sliders = new Adw.PreferencesGroup({title: 'Sliders'});
+        sliders.add(choiceRow(s, 'slider-size', 'Slider thickness', [
+            ['thin', 'Thin', 'Quick Settings volume and brightness'],
+            ['medium', 'Medium', ''],
+            ['thick', 'Thick', 'Big and bold'],
+        ]));
+        shapes.add(sliders);
+
         const clock = new Adw.PreferencesGroup({title: 'Clock'});
         clock.add(switchRow(s, 'heavy-clock', 'Expressive clock', 'Heavy, wide Google Sans Flex in the top bar'));
         clock.add(choiceRow(s, 'clock-position', 'Clock position', [
