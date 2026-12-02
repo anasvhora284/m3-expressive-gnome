@@ -11,6 +11,7 @@ import {Clock} from './lib/clock.js';
 import {Motion} from './lib/motion.js';
 import {Sliders} from './lib/slider.js';
 import {WavyOsd} from './lib/osd.js';
+import {Tray} from './lib/tray.js';
 import {shapeTokens} from './lib/shapes.js';
 
 const SHELL_MAJOR = parseInt(Config.PACKAGE_VERSION, 10);
@@ -30,6 +31,7 @@ export default class M3Expressive extends Extension {
         this._motion.enable();
         this._sliders = new Sliders();
         this._osd = new WavyOsd();
+        this._tray = new Tray();
 
         this._signals = [
             [this._bg, this._bg.connect('changed::picture-uri', () => this._queueRefresh())],
@@ -116,10 +118,12 @@ export default class M3Expressive extends Extension {
             this._shell.apply({...schemeFor(source, {...opts, dark: true}), ...shapeTokens(this._settings.get_string('icon-shape'))});
             this._sliders.enable();
             this._osd.enable();
+            this._tray.enable();
         } else {
             this._shell.unload();
             this._sliders.disable();
             this._osd.disable();
+            this._tray.disable();
         }
 
         if (this._settings.get_boolean('theme-gtk')) {
@@ -184,8 +188,9 @@ export default class M3Expressive extends Extension {
         this._shell.unload();
         this._sliders.disable();
         this._osd.disable();
+        this._tray.disable();
         this._clock.destroy();
         this._motion.disable();
-        this._settings = this._bg = this._iface = this._gtk = this._shell = this._clock = this._motion = this._sliders = this._osd = null;
+        this._settings = this._bg = this._iface = this._gtk = this._shell = this._clock = this._motion = this._sliders = this._osd = this._tray = null;
     }
 }
