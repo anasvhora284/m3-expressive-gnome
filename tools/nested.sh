@@ -26,6 +26,13 @@ stop)
     # Kill by PID only (pattern-matching kills can hit the caller's own shell).
     for p in $(pgrep -x gnome-shell -a | awk '/--wayland-display m3e-nested-0/{print $1}'); do kill "$p"; done
     for f in pid xvfb.pid; do [ -f "$ROOT/$f" ] && kill "$(cat "$ROOT/$f")" 2>/dev/null || true; rm -f "$ROOT/$f"; done
+    # The private bus and everything it activated (portals, gvfs, evolution, tracker…)
+    # outlive the Shell; find them by the session's environment and stop them too.
+    for p in $(pgrep -u "$USER"); do
+        { tr '\0' '\n' < "/proc/$p/environ"; } 2>/dev/null |
+            grep -qE "^(XDG_CONFIG_HOME=$ROOT/config|XDG_CACHE_HOME=$ROOT/cache|WAYLAND_DISPLAY=m3e-nested-0|DISPLAY=$VDISPLAY)\$" &&
+            echo "$p"
+    done | xargs -r kill -9 2>/dev/null || true
     if [ -f "$ROOT/real-dconf.before" ]; then
         real_dconf > "$ROOT/real-dconf.after"
         if ! diff -q "$ROOT/real-dconf.before" "$ROOT/real-dconf.after" >/dev/null; then
@@ -86,6 +93,10 @@ gsettings set org.gnome.desktop.interface color-scheme prefer-dark
 gsettings set org.gnome.desktop.background picture-uri "\${M3E_WALL:-$(gsettings get org.gnome.desktop.background picture-uri | tr -d "'")}"
 gsettings set org.gnome.desktop.background picture-uri-dark "\${M3E_WALL:-$(gsettings get org.gnome.desktop.background picture-uri-dark | tr -d "'")}"
 gsettings set org.gnome.shell welcome-dialog-last-shown-version '999'
+# No file indexing: a fresh index per run would crawl the whole home folder.
+gsettings set org.freedesktop.Tracker3.Miner.Files index-recursive-directories "[]"
+gsettings set org.freedesktop.Tracker3.Miner.Files index-single-directories "[]"
+gsettings set org.freedesktop.Tracker3.Miner.Files crawling-interval -2
 MUTTER_DEBUG_DUMMY_MODE_SPECS=$size exec gnome-shell --nested --wayland --wayland-display m3e-nested-0 --no-x11
 EOF
     # Canary: the real settings database must not change while we test.
