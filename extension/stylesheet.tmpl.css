@@ -171,10 +171,10 @@
 /* M3 Expressive split button: two pills, 2px apart, with tight inner corners. */
 .quick-menu-toggle .quick-toggle-arrow { padding: 0 14px; border-width: 0; }
 .quick-menu-toggle > StBoxLayout { spacing: 2px; }
-.quick-menu-toggle .quick-toggle-arrow:ltr { border-radius: 6px 999px 999px 6px; }
-.quick-menu-toggle .quick-toggle-arrow:rtl { border-radius: 999px 6px 6px 999px; }
-.quick-menu-toggle .quick-toggle:ltr { border-radius: 999px 6px 6px 999px; }
-.quick-menu-toggle .quick-toggle:rtl { border-radius: 6px 999px 999px 6px; }
+.quick-menu-toggle .quick-toggle-arrow:ltr { border-radius: 0 999px 999px 0; }
+.quick-menu-toggle .quick-toggle-arrow:rtl { border-radius: 999px 0 0 999px; }
+.quick-menu-toggle .quick-toggle:ltr { border-radius: 999px 0 0 999px; }
+.quick-menu-toggle .quick-toggle:rtl { border-radius: 0 999px 999px 0; }
 .quick-menu-toggle .quick-toggle:ltr:last-child,
 .quick-menu-toggle .quick-toggle:rtl:last-child { border-radius: 999px; }
 .quick-menu-toggle .quick-toggle-arrow:checked,
@@ -490,10 +490,10 @@ StEntry StLabel.hint-text { color: {{on-surface-variant}}; }
   min-height: 32px;
   padding: 0 4px;
   margin: 4px 0;
-  border-radius: 6px;
+  border-radius: 0;
 }
-#panel .panel-button.m3e-tray-first { margin-left: 3px; padding-left: 8px; border-radius: 999px 6px 6px 999px; }
-#panel .panel-button.m3e-tray-last { margin-right: 3px; padding-right: 8px; border-radius: 6px 999px 999px 6px; }
+#panel .panel-button.m3e-tray-first { margin-left: 3px; padding-left: 8px; border-radius: 999px 0 0 999px; }
+#panel .panel-button.m3e-tray-last { margin-right: 3px; padding-right: 8px; border-radius: 0 999px 999px 0; }
 #panel .panel-button.m3e-tray-first.m3e-tray-last { border-radius: 999px; padding: 0 4px; }
 #panel .panel-button.m3e-tray:hover { background-color: {{surface-container-high+on-surface@0.12}}; }
 #panel .panel-button.m3e-tray:active, #panel .panel-button.m3e-tray:checked { background-color: {{secondary-container}}; }
