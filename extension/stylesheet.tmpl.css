@@ -152,7 +152,9 @@
 .quick-toggle:insensitive { color: {{on-surface@0.38}}; }
 
 /* Icon in its own container: soft square when off, a mixed-corner shape when on. */
+.quick-toggle { transition-duration: 250ms; }
 .quick-toggle .quick-toggle-icon {
+  transition-duration: 250ms;
   icon-size: 18px;
   padding: 9px;
   border-radius: 14px;
@@ -304,7 +306,8 @@
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
 }
 .osd-window .level {
-  height: 14px;
+  height: 20px;
+  min-width: 180px;
   -barlevel-height: 14px;
   -barlevel-border-width: 0;
   -barlevel-background-color: {{surface-container-highest}};
