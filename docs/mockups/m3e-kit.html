@@ -1,0 +1,388 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>M3 Expressive component kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght,ROND@6..144,25..151,100..1000,0..100&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ui:'Google Sans Flex',system-ui,sans-serif;
+  --primary:#ffb59a;--on-primary:#5a1c00;--primary-container:#7e3414;--on-primary-container:#ffdbcd;
+  --secondary:#e6beaf;--on-secondary:#432a1f;--secondary-container:#5c4034;--on-secondary-container:#ffdbcd;
+  --tertiary:#d5c78d;--on-tertiary:#383005;--tertiary-container:#4f461a;--on-tertiary-container:#f2e3a7;
+  --error:#ffb4ab;--on-error:#690005;--error-container:#93000a;--on-error-container:#ffdad6;
+  --surface:#1a1210;--on-surface:#f0dfd9;--on-surface-variant:#d8c2ba;--outline:#a08d86;--outline-variant:#53433e;
+  --sc-low:#231a17;--sc:#271e1b;--sc-high:#322825;--sc-highest:#3d3330;--inverse-surface:#f0dfd9;--inverse-on-surface:#392e2b;
+}
+body.light{
+  --primary:#9a4522;--on-primary:#fff;--primary-container:#ffdbcd;--on-primary-container:#380d00;
+  --secondary:#77574b;--on-secondary:#fff;--secondary-container:#ffdbcd;--on-secondary-container:#2c150c;
+  --tertiary:#675e2f;--on-tertiary:#fff;--tertiary-container:#f0e2a7;--on-tertiary-container:#211b00;
+  --error:#ba1a1a;--on-error:#fff;--error-container:#ffdad6;--on-error-container:#410002;
+  --surface:#fff8f6;--on-surface:#231a17;--on-surface-variant:#53433e;--outline:#85736d;--outline-variant:#d8c2ba;
+  --sc-low:#fff1ec;--sc:#fceae4;--sc-high:#f6e4de;--sc-highest:#f0dfd9;--inverse-surface:#392e2b;--inverse-on-surface:#ffede8;
+}
+body.g{--primary:#8fd5a0;--on-primary:#00391a;--primary-container:#1b5130;--on-primary-container:#aaf2ba;--secondary:#b6ccb8;--on-secondary:#223526;--secondary-container:#384b3c;--on-secondary-container:#d2e8d4;--tertiary:#a2cdd9;--on-tertiary:#033641;--tertiary-container:#204d59;--on-tertiary-container:#bde9f6;--surface:#101411;--on-surface:#e0e4dd;--on-surface-variant:#c0c9c0;--outline:#8a938b;--outline-variant:#404942;--sc-low:#181c19;--sc:#1c201d;--sc-high:#262b27;--sc-highest:#313631;--inverse-surface:#e0e4dd;--inverse-on-surface:#2d322e}
+body.b{--primary:#a8c8ff;--on-primary:#06305f;--primary-container:#244777;--on-primary-container:#d6e3ff;--secondary:#bcc7dc;--on-secondary:#263141;--secondary-container:#3d4758;--on-secondary-container:#d8e3f8;--tertiary:#dabce2;--on-tertiary:#3d2946;--tertiary-container:#553f5d;--on-tertiary-container:#f6d9fe;--surface:#111318;--on-surface:#e1e2e9;--on-surface-variant:#c4c6d0;--outline:#8e9099;--outline-variant:#44474f;--sc-low:#191c20;--sc:#1d2024;--sc-high:#282a2f;--sc-highest:#33353a;--inverse-surface:#e1e2e9;--inverse-on-surface:#2e3036}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--on-surface);font-family:var(--ui);font-size:15px;line-height:1.4}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-variation-settings:'FILL' 1,'wght' 500,'opsz' 24;font-size:24px;display:inline-block;vertical-align:middle;user-select:none}
+.ms.o{font-variation-settings:'FILL' 0,'wght' 500,'opsz' 24}
+header{position:sticky;top:0;z-index:20;display:flex;gap:12px;align-items:center;padding:12px 28px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--outline-variant);flex-wrap:wrap}
+header h1{font-size:22px;margin:0;font-weight:800;font-variation-settings:'wdth' 110,'ROND' 100;letter-spacing:-.01em;margin-right:auto}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--outline);cursor:pointer}
+.sw.on{outline:3px solid var(--primary);outline-offset:2px}
+nav.toc{display:flex;gap:6px;flex-wrap:wrap;padding:12px 28px}
+nav.toc a{padding:6px 14px;border-radius:999px;background:var(--sc-high);color:var(--on-surface);text-decoration:none;font-size:13px;font-weight:600}
+nav.toc a:hover{background:var(--secondary-container)}
+main{padding:8px 28px 80px;max-width:1280px;margin:auto}
+section{margin-top:44px}
+section>h2{font-size:30px;font-weight:800;margin:0 0 4px;font-variation-settings:'wdth' 108,'ROND' 100;letter-spacing:-.015em}
+section>p.lead{margin:0 0 18px;color:var(--on-surface-variant);max-width:760px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:12px 0}
+.panel{background:var(--sc-low);border-radius:28px;padding:20px 22px;margin:12px 0}
+.panel h4{margin:0 0 12px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--on-surface-variant)}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle;letter-spacing:.02em}
+.t-in{background:var(--primary-container);color:var(--on-primary-container)}
+.t-pos{background:var(--tertiary-container);color:var(--on-tertiary-container)}
+.t-no{background:var(--sc-highest);color:var(--on-surface-variant)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.cap{font-size:12px;color:var(--on-surface-variant);margin-top:6px}
+
+/* ---- buttons ---- */
+.btn{font:inherit;font-weight:650;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;transition:border-radius .25s cubic-bezier(.34,1.56,.64,1),transform .25s cubic-bezier(.34,1.56,.64,1),background .15s;position:relative}
+.btn:active{border-radius:12px;transform:scale(.96)}
+.btn.xs{height:32px;padding:0 12px;font-size:14px}.btn.s{height:40px;padding:0 16px;font-size:14px}.btn.m{height:56px;padding:0 24px;font-size:16px}.btn.l{height:96px;padding:0 48px;font-size:24px}.btn.xl{height:136px;padding:0 64px;font-size:32px}
+.btn.l .ms{font-size:32px}.btn.xl .ms{font-size:40px}
+.btn.sq{border-radius:12px}.btn.l.sq{border-radius:28px}.btn.xl.sq{border-radius:32px}
+.btn.filled{background:var(--primary);color:var(--on-primary)}
+.btn.tonal{background:var(--secondary-container);color:var(--on-secondary-container)}
+.btn.elev{background:var(--sc-low);color:var(--primary);box-shadow:0 1px 3px #0006,0 1px 2px #0004}
+.btn.out{background:transparent;color:var(--primary);box-shadow:inset 0 0 0 1px var(--outline)}
+.btn.text{background:transparent;color:var(--primary)}
+.btn.filled:hover{background:color-mix(in srgb,var(--primary),var(--on-primary) 8%)}
+.btn.tog.sel{border-radius:12px;background:var(--primary);color:var(--on-primary)}
+.btn.tog:not(.sel){background:var(--sc-highest);color:var(--on-surface-variant)}
+.btn.tog.sel.rnd{border-radius:999px}
+.split{display:inline-flex;gap:2px}.split .btn:first-child{border-radius:999px 6px 6px 999px}.split .btn:last-child{border-radius:6px 999px 999px 6px;padding:0 14px}
+.grp{display:inline-flex;gap:2px}
+.grp .btn{border-radius:6px}.grp .btn:first-child{border-radius:999px 6px 6px 999px}.grp .btn:last-child{border-radius:6px 999px 999px 6px}
+.grp.std{gap:8px}.grp.std .btn{border-radius:999px}
+.grp .btn.sel{border-radius:999px}
+.ib{width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--on-surface-variant);display:inline-grid;place-items:center;cursor:pointer;transition:border-radius .25s cubic-bezier(.34,1.56,.64,1)}
+.ib:hover{background:color-mix(in srgb,var(--on-surface) 8%,transparent)}.ib:active{border-radius:12px}
+.ib.filled{background:var(--primary);color:var(--on-primary)}.ib.tonal{background:var(--secondary-container);color:var(--on-secondary-container)}.ib.out{box-shadow:inset 0 0 0 1px var(--outline)}
+.ib.sq{border-radius:12px}.ib.big{width:56px;height:56px}.ib.xl{width:96px;height:96px}.ib.xl .ms{font-size:36px}
+.ib.tog.sel{background:var(--primary);color:var(--on-primary);border-radius:12px}
+
+/* ---- FAB ---- */
+.fab{border:0;cursor:pointer;display:inline-flex;align-items:center;gap:12px;font:inherit;font-weight:650;background:var(--primary-container);color:var(--on-primary-container);box-shadow:0 3px 8px #0005;transition:border-radius .25s cubic-bezier(.34,1.56,.64,1)}
+.fab.sm{width:40px;height:40px;border-radius:12px;justify-content:center}.fab.md{width:56px;height:56px;border-radius:16px;justify-content:center}.fab.lg{width:96px;height:96px;border-radius:28px;justify-content:center}.fab.lg .ms{font-size:36px}
+.fab.ext{height:56px;padding:0 20px;border-radius:16px;font-size:16px}
+.fab:active{border-radius:50%}
+.fab.sec{background:var(--secondary-container);color:var(--on-secondary-container)}.fab.ter{background:var(--tertiary-container);color:var(--on-tertiary-container)}
+.fabmenu{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.fabmenu .item{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;border-radius:999px;background:var(--primary-container);color:var(--on-primary-container);font-weight:650}
+.fabmenu .close{width:56px;height:56px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center}
+
+/* ---- chips / cards ---- */
+.chip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--outline);font-size:14px;font-weight:600;color:var(--on-surface-variant);background:transparent;cursor:pointer}
+.chip .ms{font-size:18px}.chip.sel{background:var(--secondary-container);color:var(--on-secondary-container);box-shadow:none}
+.chip.in{padding-right:8px}.chip.el{box-shadow:0 1px 3px #0005;background:var(--sc-low)}
+.card{border-radius:28px;padding:18px;min-height:130px}
+.card.el{background:var(--sc-low);box-shadow:0 1px 4px #0006}.card.fi{background:var(--sc-highest)}.card.ou{background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline-variant)}
+.card h5{margin:0;font-size:18px;font-weight:700}.card p{margin:6px 0 0;color:var(--on-surface-variant);font-size:14px}
+
+/* ---- lists ---- */
+.list{display:flex;flex-direction:column;gap:2px}
+.li{display:flex;align-items:center;gap:14px;padding:12px 18px;background:var(--sc-high);border-radius:6px}
+.li:first-child{border-radius:22px 22px 6px 6px}.li:last-child{border-radius:6px 6px 22px 22px}.li:only-child{border-radius:22px}
+.li .lead{width:40px;height:40px;display:grid;place-items:center;background:var(--primary-container);color:var(--on-primary-container)}
+.li .t{flex:1}.li .t b{display:block;font-weight:600}.li .t span{font-size:13px;color:var(--on-surface-variant)}
+.li.sel{background:var(--secondary-container);color:var(--on-secondary-container)}
+.li:hover{background:color-mix(in srgb,var(--sc-high),var(--on-surface) 8%)}
+
+/* ---- navigation ---- */
+.navbar{display:flex;background:var(--sc);border-radius:28px;padding:10px 8px;justify-content:space-around}
+.nb{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--on-surface-variant);width:76px}
+.nb .pill{width:64px;height:32px;border-radius:999px;display:grid;place-items:center}
+.nb.sel{color:var(--on-surface)}.nb.sel .pill{background:var(--secondary-container);color:var(--on-secondary-container)}
+.nb .pill b{position:absolute}
+.rail{display:flex;flex-direction:column;gap:14px;background:var(--sc);width:96px;padding:18px 0;border-radius:28px;align-items:center}
+.drawer{background:var(--sc-low);border-radius:28px;padding:14px 12px;width:300px}
+.drawer .di{display:flex;gap:12px;align-items:center;padding:0 18px;height:56px;border-radius:999px;font-weight:600;color:var(--on-surface-variant)}
+.drawer .di.sel{background:var(--secondary-container);color:var(--on-secondary-container)}
+.drawer .hd{padding:14px 18px 8px;font-size:14px;color:var(--on-surface-variant);font-weight:700}
+
+/* ---- app bars / toolbars / tabs ---- */
+.appbar{background:var(--surface);border-radius:28px;padding:10px 12px;display:flex;align-items:center;gap:8px;box-shadow:inset 0 0 0 1px var(--outline-variant)}
+.appbar h6{margin:0 auto 0 8px;font-size:22px;font-weight:700}
+.searchbar{display:flex;align-items:center;gap:12px;height:56px;border-radius:999px;background:var(--sc-high);padding:0 18px;color:var(--on-surface-variant)}
+.searchbar span{flex:1}
+.large{background:var(--surface);border-radius:28px;padding:10px 12px 22px;box-shadow:inset 0 0 0 1px var(--outline-variant)}
+.large h3{margin:36px 12px 0;font-size:36px;font-weight:800;font-variation-settings:'wdth' 110,'ROND' 100;letter-spacing:-.02em}
+.toolbar{display:inline-flex;align-items:center;gap:4px;padding:8px;border-radius:999px;background:var(--sc-highest);box-shadow:0 3px 10px #0005}
+.toolbar.vib{background:var(--primary-container);color:var(--on-primary-container)}
+.toolbar .ib{color:inherit}
+.tabs{display:flex;border-bottom:1px solid var(--outline-variant)}
+.tab{padding:14px 22px;font-weight:650;color:var(--on-surface-variant);position:relative}
+.tab.sel{color:var(--primary)}.tab.sel::after{content:'';position:absolute;left:12px;right:12px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--primary)}
+.seg{display:inline-flex;border-radius:999px;box-shadow:inset 0 0 0 1px var(--outline);overflow:hidden}
+.seg div{padding:0 22px;height:40px;display:flex;align-items:center;gap:6px;font-weight:650;font-size:14px;color:var(--on-surface)}
+.seg div+div{border-left:1px solid var(--outline)}.seg .sel{background:var(--secondary-container);color:var(--on-secondary-container)}
+
+/* ---- sliders ---- */
+.slider{position:relative;height:var(--h,16px);width:100%;display:flex;align-items:center}
+.slider .a{height:100%;border-radius:999px 4px 4px 999px;background:var(--primary)}
+.slider .h{width:4px;height:calc(var(--h,16px) + 20px);border-radius:2px;background:var(--primary);margin:0 6px}
+.slider .i{flex:1;height:100%;border-radius:4px 999px 999px 4px;background:var(--sc-highest);position:relative}
+.slider .i::after{content:'';position:absolute;right:8px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:var(--primary)}
+.slider.xs{--h:16px}.slider.s{--h:24px}.slider.m{--h:40px}.slider.l{--h:56px}.slider.xl{--h:96px}
+.slider.ctr .a{border-radius:4px;background:var(--primary)}
+.slider .t{width:calc(var(--h)*0 + 0px)}
+.slider.mid .l{flex:1;height:100%;border-radius:999px 4px 4px 999px;background:var(--sc-highest)}
+.slider.mid .a2{width:30%;height:100%;border-radius:4px;background:var(--primary)}
+.slider.mid .r{flex:1;height:100%;border-radius:4px 999px 999px 4px;background:var(--sc-highest)}
+.tip{position:absolute;top:-44px;background:var(--inverse-surface);color:var(--inverse-on-surface);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px}
+
+/* ---- progress ---- */
+.lin{height:14px;position:relative;width:100%}
+.lin svg{position:absolute;inset:0;width:100%;height:100%}
+.flat-track{height:4px;border-radius:2px;background:var(--sc-highest);position:relative;overflow:hidden;width:100%}
+.flat-track i{display:block;height:100%;width:60%;background:var(--primary);border-radius:2px}
+@keyframes wave{to{transform:translateX(-28px)}}
+.circ{width:56px;height:56px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader{width:64px;height:64px;animation:spin 6s linear infinite}
+
+/* ---- selection ---- */
+.switch{width:52px;height:32px;border-radius:999px;background:var(--sc-highest);box-shadow:inset 0 0 0 2px var(--outline);position:relative;transition:.3s cubic-bezier(.34,1.56,.64,1);cursor:pointer;display:inline-block}
+.switch::after{content:'';position:absolute;left:6px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--outline);transition:.3s cubic-bezier(.34,1.56,.64,1)}
+.switch.on{background:var(--primary);box-shadow:none}.switch.on::after{left:24px;top:4px;width:24px;height:24px;background:var(--on-primary)}
+.chk{width:20px;height:20px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--on-surface-variant);display:inline-grid;place-items:center;color:var(--on-primary)}
+.chk.on{background:var(--primary);box-shadow:none}.chk .ms{font-size:18px}
+.rad{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--on-surface-variant);display:inline-grid;place-items:center}
+.rad.on{box-shadow:inset 0 0 0 2px var(--primary)}.rad.on::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--primary)}
+
+/* ---- inputs / menus / dialogs ---- */
+.tf{position:relative;min-width:240px}
+.tf.fi{background:var(--sc-highest);border-radius:12px 12px 0 0;border-bottom:2px solid var(--on-surface-variant);padding:8px 16px;height:56px}
+.tf.ou{border-radius:12px;box-shadow:inset 0 0 0 1px var(--outline);padding:8px 16px;height:56px}
+.tf small{display:block;font-size:12px;color:var(--primary)}.tf b{font-weight:500;font-size:16px}
+.menu{background:var(--sc);border-radius:16px;padding:6px;width:220px;box-shadow:0 6px 18px #0007}
+.mi{display:flex;gap:12px;align-items:center;height:44px;padding:0 12px;border-radius:12px;font-weight:550}
+.mi.sel{background:var(--secondary-container);color:var(--on-secondary-container)}
+.dialog{background:var(--sc-high);border-radius:28px;padding:24px;width:340px}
+.dialog h5{font-size:24px;margin:0 0 12px;font-weight:700}.dialog p{margin:0 0 20px;color:var(--on-surface-variant)}
+.dialog .acts{display:flex;justify-content:flex-end;gap:8px}
+.snack{display:inline-flex;align-items:center;gap:24px;background:var(--inverse-surface);color:var(--inverse-on-surface);border-radius:12px;padding:12px 16px 12px 20px;box-shadow:0 4px 12px #0006}
+.snack a{color:var(--primary-container);font-weight:700;color:#e0501a}
+body:not(.light) .snack a{color:var(--primary-container);filter:none}
+.tt{display:inline-block;background:var(--inverse-surface);color:var(--inverse-on-surface);border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:600}
+.badge{display:inline-grid;place-items:center;min-width:16px;height:16px;border-radius:8px;background:var(--error);color:var(--on-error);font-size:11px;font-weight:700;padding:0 4px}
+.badge.dot{width:6px;height:6px;min-width:0;padding:0;border-radius:3px}
+.sheet{background:var(--sc-low);border-radius:28px 28px 0 0;padding:12px 24px 24px;width:100%}
+.sheet .grab{width:32px;height:4px;border-radius:2px;background:var(--on-surface-variant);opacity:.4;margin:0 auto 14px}
+.car{display:flex;gap:8px;height:150px}
+.car div{border-radius:28px;display:flex;align-items:flex-end;padding:14px;font-weight:700;overflow:hidden}
+.cal{display:grid;grid-template-columns:repeat(7,40px);gap:2px;justify-content:center;text-align:center;font-size:14px}
+.cal b{font-weight:500;color:var(--on-surface-variant);font-size:12px;padding:6px 0}
+.cal i{font-style:normal;height:40px;display:grid;place-items:center;border-radius:50%}
+.cal i.sel{background:var(--primary);color:var(--on-primary)}.cal i.today{box-shadow:inset 0 0 0 1px var(--primary)}
+.clock{width:220px;height:220px;border-radius:50%;background:var(--sc-highest);position:relative;margin:auto}
+.clock .hand{position:absolute;left:50%;top:50%;width:3px;height:84px;background:var(--primary);transform-origin:50% 0;transform:rotate(150deg)}
+.clock .knob{position:absolute;width:40px;height:40px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-weight:700;left:calc(50% + 42px - 20px);top:calc(50% + 73px - 20px)}
+.clock span{position:absolute;font-size:15px;font-weight:550;width:30px;text-align:center}
+
+/* ---- shapes ---- */
+.shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:18px}
+.shape{text-align:center;font-size:12px;color:var(--on-surface-variant);font-weight:600}
+.shape svg{width:90px;height:90px;display:block;margin:0 auto 6px}
+.shape path,.shape rect,.shape circle{fill:var(--primary-container)}
+.shape:hover path,.shape:hover rect,.shape:hover circle{fill:var(--primary)}
+.morphbtn{width:140px;height:140px;border:0;background:var(--tertiary-container);color:var(--on-tertiary-container);cursor:pointer;display:grid;place-items:center;transition:border-radius .5s cubic-bezier(.34,1.56,.64,1)}
+</style>
+
+<header>
+  <h1>M3 Expressive — component kit</h1>
+  <button class="btn s tonal" onclick="document.body.classList.toggle('light')"><span class="ms">contrast</span>Light / dark</button>
+  <span class="sw" style="background:#ffb59a" onclick="seed('')"></span>
+  <span class="sw" style="background:#8fd5a0" onclick="seed('g')"></span>
+  <span class="sw" style="background:#a8c8ff" onclick="seed('b')"></span>
+</header>
+<nav class="toc">
+  <a href="#shapes">Shapes</a><a href="#buttons">Buttons</a><a href="#fab">FABs</a><a href="#chips">Chips & cards</a><a href="#lists">Lists</a><a href="#nav">Navigation</a><a href="#bars">App bars & toolbars</a><a href="#sliders">Sliders</a><a href="#progress">Progress & loading</a><a href="#select">Selection</a><a href="#inputs">Inputs, menus, dialogs</a><a href="#more">Sheets, carousel, pickers</a><a href="#motion">Motion</a>
+</nav>
+<main>
+<p style="color:var(--on-surface-variant);max-width:780px">Every Material 3 Expressive component, drawn with the tokens the extension generates from your wallpaper. Tags show where each one lives in GNOME:
+<span class="tag t-in">in the extension</span> <span class="tag t-pos">could add</span> <span class="tag t-no">not possible in GNOME</span></p>
+
+<section id="shapes"><h2>Shape library <span class="tag t-in">icon shapes, folders, hover</span></h2>
+<p class="lead">35 shapes in the full set; here are the ones the extension can use as app icons, folder tiles, avatars, toggles and loading indicators. Tap a button below to see shape morphing.</p>
+<div class="panel"><div class="shapes" id="shapegrid"></div></div>
+<div class="row"><button class="morphbtn" id="morph" style="border-radius:50%"><span class="ms" style="font-size:44px">favorite</span></button><span class="cap">Press: circle ⇄ squircle ⇄ cut-corner, with a spring overshoot (the same curve the Shell uses).</span></div>
+</section>
+
+<section id="buttons"><h2>Buttons <span class="tag t-in">Shell + GTK4</span></h2>
+<p class="lead">Five sizes, five styles, round or square, with a shape morph on press. Toggle buttons swap shape when selected. In GNOME: panel chips, Quick Settings tiles, dialogs, libadwaita buttons.</p>
+<div class="panel"><h4>Styles (medium)</h4><div class="row">
+<button class="btn m filled">Filled</button><button class="btn m tonal">Tonal</button><button class="btn m elev">Elevated</button><button class="btn m out">Outlined</button><button class="btn m text">Text</button>
+<button class="btn m filled"><span class="ms">add</span>With icon</button></div></div>
+<div class="panel"><h4>Sizes: XS · S · M · L · XL, round and square</h4><div class="row">
+<button class="btn xs filled">XS</button><button class="btn s filled">Small</button><button class="btn m filled">Medium</button><button class="btn l filled"><span class="ms">bolt</span>Large</button></div>
+<div class="row"><button class="btn xs tonal sq">XS</button><button class="btn s tonal sq">Small</button><button class="btn m tonal sq">Medium</button><button class="btn l tonal sq">Large</button><button class="btn xl tonal sq">XL</button></div></div>
+<div class="panel"><h4>Toggle, split and connected button groups</h4><div class="row">
+<button class="btn m tog" onclick="this.classList.toggle('sel')">Off</button><button class="btn m tog sel" onclick="this.classList.toggle('sel')">On</button>
+<span class="split"><button class="btn m filled">Save</button><button class="btn m filled"><span class="ms">arrow_drop_down</span></button></span>
+<span class="grp"><button class="btn m tonal sel">Day</button><button class="btn m tonal">Week</button><button class="btn m tonal">Month</button></span>
+<span class="grp std"><button class="btn m out">Standard</button><button class="btn m out">Group</button><button class="btn m out">Gap 8</button></span></div></div>
+<div class="panel"><h4>Icon buttons</h4><div class="row">
+<button class="ib"><span class="ms">favorite</span></button><button class="ib filled"><span class="ms">favorite</span></button><button class="ib tonal"><span class="ms">favorite</span></button><button class="ib out"><span class="ms">favorite</span></button>
+<button class="ib filled sq"><span class="ms">settings</span></button><button class="ib tonal big"><span class="ms">mic</span></button><button class="ib filled xl sq"><span class="ms">play_arrow</span></button>
+<button class="ib tog" onclick="this.classList.toggle('sel')"><span class="ms">bookmark</span></button></div></div>
+</section>
+
+<section id="fab"><h2>FABs <span class="tag t-pos">could add</span></h2>
+<p class="lead">Small, regular, large, extended and the FAB menu. In GNOME: a "New …" action in Files / Text Editor is app code, but the same shapes suit the Quick Settings "edit" and the dock's show-apps button.</p>
+<div class="panel"><div class="row" style="align-items:flex-end">
+<button class="fab sm"><span class="ms">add</span></button><button class="fab md"><span class="ms">edit</span></button><button class="fab lg"><span class="ms">add</span></button>
+<button class="fab ext"><span class="ms">edit</span>Compose</button><button class="fab ext sec"><span class="ms">navigation</span>Navigate</button><button class="fab md ter"><span class="ms">share</span></button>
+<div class="fabmenu"><div class="item"><span class="ms">photo</span>Photo</div><div class="item"><span class="ms">description</span>Document</div><div class="close"><span class="ms">close</span></div></div></div></div>
+</section>
+
+<section id="chips"><h2>Chips and cards <span class="tag t-in">calendar, search, GTK cards</span></h2>
+<div class="panel"><h4>Chips</h4><div class="row">
+<span class="chip"><span class="ms o">event</span>Assist</span><span class="chip sel"><span class="ms">check</span>Filter</span><span class="chip in">Input<span class="ms">close</span></span><span class="chip">Suggestion</span><span class="chip el">Elevated</span></div></div>
+<div class="grid g3"><div class="card el"><h5>Elevated card</h5><p>Shadow and a low surface.</p></div><div class="card fi"><h5>Filled card</h5><p>Highest surface, no shadow.</p></div><div class="card ou"><h5>Outlined card</h5><p>Hairline outline only.</p></div></div>
+</section>
+
+<section id="lists"><h2>Lists <span class="tag t-in">just added: segmented cards</span></h2>
+<p class="lead">Rows are separate cards with a 2 px gap, large outer corners and small inner ones. Leading icons can sit in any shape. The extension now does this for Settings and every libadwaita list.</p>
+<div class="grid g2"><div class="list">
+<div class="li"><div class="lead" style="border-radius:50%"><span class="ms">wifi</span></div><div class="t"><b>Wi-Fi</b><span>Connected to Home</span></div><span class="switch on"></span></div>
+<div class="li sel"><div class="lead" style="border-radius:12px"><span class="ms">bluetooth</span></div><div class="t"><b>Bluetooth</b><span>Selected row</span></div><span class="switch"></span></div>
+<div class="li"><div class="lead" style="border-radius:16px 4px 16px 4px"><span class="ms">volume_up</span></div><div class="t"><b>Sound</b><span>Output: Speakers</span></div><span class="ms o">chevron_right</span></div></div>
+<div class="list"><div class="li"><div class="lead" style="border-radius:50%"><span class="ms">person</span></div><div class="t"><b>Account</b></div></div></div></div>
+</section>
+
+<section id="nav"><h2>Navigation <span class="tag t-in">sidebar rows, dock, Alt+Tab</span></h2>
+<p class="lead">Selected destination = a secondary-container pill. In GNOME: app sidebars (done), Alt+Tab, Overview dash, workspace switcher.</p>
+<div class="row" style="align-items:flex-start;gap:22px">
+<div><div class="navbar" style="width:390px"><div class="nb sel"><div class="pill"><span class="ms">home</span></div>Home</div><div class="nb"><div class="pill"><span class="ms o">search</span></div>Search</div><div class="nb"><div class="pill" style="position:relative"><span class="ms o">mail</span><span class="badge" style="position:absolute;top:-2px;right:12px">3</span></div>Mail</div><div class="nb"><div class="pill"><span class="ms o">settings</span></div>Settings</div></div><div class="cap">Navigation bar</div></div>
+<div><div class="rail"><div class="ib filled sq big"><span class="ms">add</span></div><div class="nb sel" style="width:auto"><div class="pill"><span class="ms">home</span></div>Home</div><div class="nb" style="width:auto"><div class="pill"><span class="ms o">folder</span></div>Files</div><div class="nb" style="width:auto"><div class="pill"><span class="ms o">star</span></div>Starred</div></div><div class="cap">Navigation rail</div></div>
+<div><div class="drawer"><div class="hd">Places</div><div class="di sel"><span class="ms">home</span>Home</div><div class="di"><span class="ms o">description</span>Documents</div><div class="di"><span class="ms o">download</span>Downloads</div><div class="di"><span class="ms o">delete</span>Trash</div></div><div class="cap">Navigation drawer</div></div></div>
+</section>
+
+<section id="bars"><h2>App bars and toolbars <span class="tag t-pos">could add</span></h2>
+<p class="lead">GNOME header bars map to the small app bar; the floating toolbar suits the screenshot UI and screen recorder bar, and the vibrant one suits the Overview search.</p>
+<div class="grid g2">
+<div class="panel"><h4>Search bar</h4><div class="searchbar"><span class="ms o">menu</span><span>Search apps</span><span class="ms o" style="flex:none">mic</span></div></div>
+<div class="panel"><h4>Small app bar</h4><div class="appbar"><button class="ib"><span class="ms">arrow_back</span></button><h6>Title</h6><button class="ib"><span class="ms o">search</span></button><button class="ib"><span class="ms o">more_vert</span></button></div></div>
+<div class="panel"><h4>Large flexible app bar</h4><div class="large"><div class="row" style="margin:0"><button class="ib"><span class="ms">arrow_back</span></button></div><h3>Settings</h3></div></div>
+<div class="panel"><h4>Floating toolbars</h4><div class="row"><div class="toolbar"><button class="ib"><span class="ms">undo</span></button><button class="ib"><span class="ms">redo</span></button><button class="ib filled"><span class="ms">edit</span></button><button class="ib"><span class="ms">share</span></button></div>
+<div class="toolbar vib"><button class="ib"><span class="ms">crop</span></button><button class="ib"><span class="ms">brush</span></button><button class="ib"><span class="ms">text_fields</span></button></div></div></div></div>
+<div class="panel"><h4>Tabs and segmented buttons</h4><div class="tabs"><div class="tab sel">Photos</div><div class="tab">Albums</div><div class="tab">Shared</div></div>
+<div class="row"><div class="seg"><div class="sel"><span class="ms" style="font-size:18px">check</span>Day</div><div>Week</div><div>Month</div></div></div></div>
+</section>
+
+<section id="sliders"><h2>Sliders <span class="tag t-in">Quick Settings (one size)</span></h2>
+<p class="lead">M3 Expressive sliders have five thicknesses, a tall bar handle, gaps either side and a stop dot. The extension draws the medium one; other thicknesses could be a setting.</p>
+<div class="panel"><h4>XS · S · M · L · XL</h4>
+<div class="grid" style="gap:30px;padding:24px 8px 8px">
+<div class="slider xs"><div class="a" style="width:55%"></div><div class="h"></div><div class="i"></div></div>
+<div class="slider s"><div class="a" style="width:40%"></div><div class="h"></div><div class="i"></div></div>
+<div class="slider m"><div class="a" style="width:70%"></div><div class="h"></div><div class="i"></div></div>
+<div class="slider l"><div class="a" style="width:30%"></div><div class="h"></div><div class="i"></div></div>
+<div class="slider xl" style="--h:96px"><div class="a" style="width:60%"></div><div class="h"></div><div class="i"></div></div>
+<div class="slider m mid"><div class="l"></div><div class="h"></div><div class="a2"></div><div class="h"></div><div class="r"></div></div></div>
+<div class="cap">Last row: centered slider (value either side of zero).</div></div>
+</section>
+
+<section id="progress"><h2>Progress and loading <span class="tag t-in">volume/brightness pop-up</span></h2>
+<p class="lead">Wavy progress is the Expressive signature. The extension already draws a wavy, animated bar in the volume and brightness pop-ups; the loading indicator could replace GNOME's spinner.</p>
+<div class="grid g2"><div class="panel"><h4>Linear: wavy · flat</h4>
+<div class="lin" id="wave1"></div><div style="height:22px"></div><div class="flat-track"><i></i></div><div style="height:22px"></div><div class="lin" id="wave2" style="height:22px"></div></div>
+<div class="panel"><h4>Circular and loading indicator (morphing)</h4><div class="row" style="gap:28px">
+<svg class="circ" viewBox="0 0 56 56"><circle cx="28" cy="28" r="22" fill="none" stroke="var(--sc-highest)" stroke-width="5"/><circle cx="28" cy="28" r="22" fill="none" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" stroke-dasharray="90 200" transform="rotate(-90 28 28)"/></svg>
+<svg class="circ" viewBox="0 0 56 56" id="wavycirc"></svg>
+<svg class="loader" viewBox="-50 -50 100 100"><path id="ld" fill="var(--primary)"/></svg>
+<svg class="loader" viewBox="-50 -50 100 100" style="animation-duration:8s"><rect x="-50" y="-50" width="100" height="100" rx="50" fill="var(--primary-container)"/><path id="ld2" fill="var(--on-primary-container)" transform="scale(.6)"/></svg></div></div></div>
+</section>
+
+<section id="select"><h2>Selection controls <span class="tag t-in">switches, checks, radios</span></h2>
+<div class="panel"><div class="row" style="gap:36px">
+<span class="switch"></span><span class="switch on"></span>
+<span class="chk"></span><span class="chk on"><span class="ms">check</span></span>
+<span class="rad"></span><span class="rad on"></span></div>
+<div class="cap">Click a switch to see the handle grow and spring.</div></div>
+</section>
+
+<section id="inputs"><h2>Inputs, menus, dialogs <span class="tag t-in">entries, menus, dialogs, OSD</span></h2>
+<div class="grid g3">
+<div class="panel"><h4>Text fields</h4><div class="tf fi"><small>Label</small><b>Filled</b></div><div style="height:14px"></div><div class="tf ou"><small>Label</small><b>Outlined</b></div></div>
+<div class="panel"><h4>Menu</h4><div class="menu"><div class="mi sel"><span class="ms">content_cut</span>Cut</div><div class="mi"><span class="ms o">content_copy</span>Copy</div><div class="mi"><span class="ms o">content_paste</span>Paste</div></div></div>
+<div class="panel"><h4>Dialog</h4><div class="dialog"><h5>Discard draft?</h5><p>The draft will be deleted.</p><div class="acts"><button class="btn s text">Cancel</button><button class="btn s filled">Discard</button></div></div></div></div>
+<div class="panel"><h4>Snackbar · tooltip · badges</h4><div class="row" style="gap:32px"><div class="snack">Message sent <a>Undo</a><span class="ms" style="font-size:20px">close</span></div><span class="tt">Tooltip text</span>
+<span style="position:relative"><span class="ms o">notifications</span><span class="badge" style="position:absolute;top:-6px;right:-8px">3</span></span><span style="position:relative"><span class="ms o">mail</span><span class="badge dot" style="position:absolute;top:0;right:0"></span></span></div></div>
+</section>
+
+<section id="more"><h2>Sheets, carousel, pickers <span class="tag t-pos">could add</span></h2>
+<div class="grid g2"><div class="panel"><h4>Bottom sheet</h4><div class="sheet"><div class="grab"></div><b style="font-size:18px">Share</b><div class="row"><span class="ib tonal big"><span class="ms">mail</span></span><span class="ib tonal big"><span class="ms">link</span></span><span class="ib tonal big"><span class="ms">chat</span></span></div></div></div>
+<div class="panel"><h4>Hero carousel</h4><div class="car"><div style="flex:3;background:var(--primary-container);color:var(--on-primary-container)">Hero</div><div style="flex:1;background:var(--secondary-container);color:var(--on-secondary-container)"></div><div style="flex:.4;background:var(--tertiary-container)"></div></div></div>
+<div class="panel"><h4>Date picker</h4><div class="cal"><b>S</b><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><i></i><i></i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i class="today">8</i><i>9</i><i>10</i><i class="sel">11</i><i>12</i><i>13</i><i>14</i></div></div>
+<div class="panel"><h4>Time picker</h4><div class="clock"><span style="left:95px;top:8px">12</span><span style="left:182px;top:95px">3</span><span style="left:95px;top:182px">6</span><span style="left:8px;top:95px">9</span><div class="hand"></div><div class="knob">5</div></div></div></div>
+</section>
+
+<section id="motion"><h2>Motion <span class="tag t-in">springs on every Shell animation</span></h2>
+<p class="lead">Expressive springs overshoot and settle; standard ones don't. Click each to compare. The extension fits these curves onto GNOME's animation system.</p>
+<div class="panel"><div class="row" style="gap:40px"><div><div id="sp1" class="btn m filled" style="width:140px;transition:transform .5s cubic-bezier(.34,1.56,.64,1)" onclick="bounce(this,1)">Expressive</div></div>
+<div><div class="btn m tonal" style="width:140px;transition:transform .45s cubic-bezier(.2,0,0,1)" onclick="bounce(this,0)">Standard</div></div></div></div>
+</section>
+</main>
+
+<script>
+const body=document.body;
+function seed(c){body.classList.remove('g','b');if(c)body.classList.add(c);document.querySelectorAll('.sw').forEach(s=>s.classList.remove('on'))}
+document.querySelectorAll('.switch').forEach(s=>s.onclick=()=>s.classList.toggle('on'));
+function bounce(el,bouncy){el.style.transform='scale(1.25)';setTimeout(()=>el.style.transform='',bouncy?120:100)}
+
+/* shapes: polar radius functions r(θ) in [0,1] */
+const N=160,TAU=Math.PI*2;
+const polar=f=>Array.from({length:N},(_,i)=>f(i/N*TAU));
+const flower=(n,a)=>th=>.8+a*Math.cos(n*th);
+const regular=n=>th=>{const s=TAU/n;const t=((th%s)+s)%s-s/2;return Math.cos(s/2)/Math.cos(t)*.98};
+const superellipse=p=>th=>{const c=Math.abs(Math.cos(th)),s=Math.abs(Math.sin(th));return 1/Math.pow(Math.pow(c,p)+Math.pow(s,p),1/p)*.92};
+const SHAPES={
+  Circle:()=>.92,Squircle:superellipse(4),Square:superellipse(20),Diamond:th=>regular(4)(th+Math.PI/4)*1,
+  Pentagon:regular(5),Hexagon:regular(6),Octagon:regular(8),
+  Cookie9:flower(9,.07),Cookie12:flower(12,.05),Sunny:flower(8,.1),'Very sunny':flower(10,.14),
+  Clover4:flower(4,.17),Clover8:flower(8,.14),Flower:flower(5,.18),Burst:flower(12,.12),Pixel:flower(4,.1),
+  Oval:th=>1/Math.sqrt(Math.cos(th)**2/1+Math.sin(th)**2/.55**-2)*0+(.55/Math.sqrt((.55*Math.cos(th))**2+Math.sin(th)**2))*.92,
+  Gem:th=>regular(6)(th)*(.85+.1*Math.cos(2*th)),Puffy:flower(7,.1),Pill:superellipse(3)
+};
+const pathOf=(f,s=44)=>{const r=polar(f);let d='';r.forEach((v,i)=>{const th=i/N*TAU-Math.PI/2;d+=(i?'L':'M')+(Math.cos(th)*v*s).toFixed(2)+' '+(Math.sin(th)*v*s).toFixed(2)});return d+'Z'};
+const grid=document.getElementById('shapegrid');
+for(const[k,f]of Object.entries(SHAPES))grid.insertAdjacentHTML('beforeend',`<div class="shape"><svg viewBox="-50 -50 100 100"><path d="${pathOf(f)}"/></svg>${k}</div>`);
+
+/* morph press button */
+const mb=document.getElementById('morph');const rads=['50%','28%','50% 50% 12px 50%','12px'];let mi=0;
+mb.onclick=()=>{mi=(mi+1)%rads.length;mb.style.borderRadius=rads[mi]};
+
+/* wavy linear progress */
+function wavy(id,amp,len,sw,color,prog){const el=document.getElementById(id);const w=900,h=el.clientHeight||14;const mid=h/2;let d='M0 '+mid;
+  for(let x=0;x<=w+40;x+=2)d+=` L${x} ${mid+Math.sin(x/len*TAU)*amp}`;
+  el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="width:100%;height:${h}px"><defs><clipPath id="c${id}"><rect x="0" y="0" width="${w*prog}" height="${h}"/></clipPath></defs>
+  <line x1="${w*prog+6}" y1="${mid}" x2="${w}" y2="${mid}" stroke="var(--sc-highest)" stroke-width="4" stroke-linecap="round"/>
+  <g clip-path="url(#c${id})"><path d="${d}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round"><animateTransform attributeName="transform" type="translate" from="0 0" to="-${len}" dur="1.4s" repeatCount="indefinite"/></path></g></svg>`}
+wavy('wave1',3.5,28,4,'var(--primary)',.55);wavy('wave2',6,40,6,'var(--tertiary)',.35);
+{const c=document.getElementById('wavycirc');let d='';for(let i=0;i<=240;i++){const th=i/240*TAU*.72;const r=21+Math.sin(th*10)*1.6;d+=(i?'L':'M')+(28+Math.cos(th-1.57)*r).toFixed(1)+' '+(28+Math.sin(th-1.57)*r).toFixed(1)}
+c.innerHTML=`<circle cx="28" cy="28" r="21" fill="none" stroke="var(--sc-highest)" stroke-width="4"/><path d="${d}" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 28 28" to="360 28 28" dur="3s" repeatCount="indefinite"/></path>`}
+
+/* loading indicator: morph through shapes */
+const seq=['Sunny','Pentagon','Clover4','Cookie9','Flower','Squircle'].map(k=>polar(SHAPES[k]));
+const ld=document.getElementById('ld'),ld2=document.getElementById('ld2');
+let t0=performance.now();
+(function tick(now){const t=(now-t0)/700;const i=Math.floor(t)%seq.length,j=(i+1)%seq.length;let u=t%1;u=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+  const r=seq[i].map((v,k)=>v+(seq[j][k]-v)*u);let d='';r.forEach((v,k)=>{const th=k/N*TAU-Math.PI/2;d+=(k?'L':'M')+(Math.cos(th)*v*44).toFixed(1)+' '+(Math.sin(th)*v*44).toFixed(1)});d+='Z';
+  ld.setAttribute('d',d);ld2.setAttribute('d',d);requestAnimationFrame(tick)})(t0);
+</script>
