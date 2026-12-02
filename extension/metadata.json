@@ -1,0 +1,10 @@
+{
+  "uuid": "m3-expressive@anasvhora284.github.io",
+  "name": "M3 Expressive",
+  "description": "Material 3 Expressive for GNOME: wallpaper-based Material You colors for the Shell and GTK apps, a heavy expressive clock, M3 shapes and spring motion. Works alongside your other extensions, and turning it off restores everything.",
+  "shell-version": ["45", "46", "47", "48"],
+  "session-modes": ["user", "unlock-dialog"],
+  "settings-schema": "org.gnome.shell.extensions.m3-expressive",
+  "url": "https://github.com/anasvhora284/m3-expressive-gnome",
+  "version-name": "0.1.0"
+}

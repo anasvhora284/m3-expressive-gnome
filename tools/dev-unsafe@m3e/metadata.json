@@ -1,0 +1,1 @@
+{"uuid": "dev-unsafe@m3e", "name": "m3e test helper", "description": "Nested test shell only: allows org.gnome.Shell.Eval so tools/nested.sh can drive the UI.", "shell-version": ["45", "46", "47", "48"]}

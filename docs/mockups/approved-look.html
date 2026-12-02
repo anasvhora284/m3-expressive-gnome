@@ -1,0 +1,217 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght,ROND@6..144,25..151,100..1000,0..100&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+<style>
+  :root { --ui:'Google Sans Flex',system-ui,sans-serif; }
+  .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-variation-settings:'FILL' 1,'wght' 500; }
+  .dirs { display:flex; flex-direction:column; gap:36px; }
+  .dir { border-radius:24px; overflow:hidden; background:#0c0d10; outline:3px solid transparent; transition:outline-color .2s; cursor:pointer; }
+  .dir.selected { outline-color:#9ecaff; }
+  .dir-head { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px 20px; font-family:var(--ui); color:#e3e2e6; }
+  .dir-head h3 { margin:0; font-size:20px; font-weight:650; }
+  .dir-head p { margin:4px 0 0; font-size:13.5px; opacity:.72; max-width:720px; }
+  .play { font-family:var(--ui); border:0; border-radius:999px; padding:11px 20px; font-size:14px; font-weight:650; cursor:pointer; background:#e3e2e6; color:#111; display:flex; gap:6px; align-items:center; flex-shrink:0; transition:border-radius .25s cubic-bezier(.42,1.67,.21,.9), transform .25s cubic-bezier(.42,1.67,.21,.9); }
+  .play:active { border-radius:10px; transform:scale(.95); }
+
+  /* ---------- desktop canvas ---------- */
+  .desk { position:relative; aspect-ratio:16/9; font-family:var(--ui); color:var(--on-surface); overflow:hidden; container-type:inline-size; }
+  .wall { position:absolute; inset:0; background:var(--wall); }
+  .u { font-size:1cqw; } /* 1 unit ≈ 1% of canvas width */
+
+  .bar { position:absolute; inset:0 0 auto 0; height:4.2cqw; display:flex; align-items:center; justify-content:space-between; padding:0 1.2cqw; font-size:1.05cqw; font-weight:550; z-index:3; }
+  .bar .grp { display:flex; align-items:center; gap:.6cqw; }
+  .bar .ms { font-size:1.35cqw; }
+
+  .win { position:absolute; left:5%; top:13%; width:54%; height:70%; background:var(--surface); display:flex; overflow:hidden; transform-origin:35% 90%; z-index:1; }
+  .rail { width:28%; background:var(--surface-low); padding:1.6cqw 1.1cqw; display:flex; flex-direction:column; gap:.4cqw; }
+  .rail .it { display:flex; align-items:center; gap:.8cqw; font-size:1cqw; padding:.75cqw 1cqw; }
+  .rail .ms { font-size:1.4cqw; }
+  .fmain { overflow:hidden; flex:1; padding:1.6cqw; display:flex; flex-direction:column; gap:1.4cqw; position:relative; }
+  .tb { display:flex; justify-content:space-between; align-items:center; }
+  .tb h4 { margin:0; font-size:var(--title-size); font-weight:var(--title-w); letter-spacing:-.02em; font-variation-settings:'ROND' var(--rond),'wdth' var(--wdth); }
+  .search { display:flex; gap:.5cqw; align-items:center; font-size:.9cqw; padding:.6cqw 1.1cqw; width:38%; background:var(--surface-high); opacity:.9; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:7.2cqw; gap:1cqw; }
+  .file { background:var(--surface-high); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.5cqw; font-size:.85cqw; }
+  .file .ms { font-size:2.4cqw; color:var(--primary); }
+  .fab { position:absolute; right:1.6cqw; bottom:1.6cqw; display:flex; gap:.5cqw; align-items:center; font-size:1.05cqw; font-weight:650; padding:1.1cqw 1.5cqw; background:var(--primary-container); color:var(--on-primary-container); box-shadow:0 .5cqw 1.2cqw rgba(0,0,0,.3); }
+  .fab .ms { font-size:1.5cqw; }
+  .prog { position:absolute; left:1.6cqw; bottom:2.2cqw; width:45%; height:1.2cqw; }
+
+  .qs { position:absolute; right:1.2cqw; top:5.2cqw; width:30%; background:var(--surface-container); padding:1.2cqw; display:flex; flex-direction:column; gap:1cqw; transform-origin:85% 0; z-index:2; box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.45); }
+  .qs-top { display:flex; justify-content:space-between; align-items:baseline; }
+  .qs-clock { font-size:var(--clock-size); font-weight:var(--clock-w); letter-spacing:-.03em; line-height:1; font-variation-settings:'ROND' var(--rond),'wdth' var(--wdth); }
+  .qs-date { font-size:.95cqw; opacity:.75; }
+  .tiles { display:grid; grid-template-columns:1fr 1fr; gap:.6cqw; }
+  .tile { display:flex; gap:.7cqw; align-items:center; font-size:.95cqw; font-weight:600; padding:.8cqw; background:var(--surface-high); }
+  .tile small { display:block; font-weight:400; opacity:.75; font-size:.8cqw; }
+  .tile .ic { width:2.6cqw; height:2.6cqw; display:grid; place-items:center; flex-shrink:0; }
+  .tile .ms { font-size:1.4cqw; }
+  .tile.on { background:var(--primary); color:var(--on-primary); }
+
+  .dock { position:absolute; bottom:2.2cqw; left:50%; transform:translateX(-50%); display:flex; gap:.8cqw; padding:.8cqw; z-index:2; }
+  .dock .app { width:3.4cqw; height:3.4cqw; display:grid; place-items:center; background:var(--icon-bg); color:var(--icon-fg); }
+  .dock .ms { font-size:1.8cqw; }
+
+  /* ---------- sliders ---------- */
+  /* M3 Expressive slider: thick track, gap around a thin bar handle, stop dot */
+  .sl-e { display:flex; align-items:center; height:3.4cqw; gap:.45cqw; }
+  .sl-e .act { height:100%; border-radius:999px .5cqw .5cqw 999px; background:var(--primary); position:relative; display:flex; align-items:center; padding-left:.9cqw; color:var(--on-primary); }
+  .sl-e .act .ms { font-size:1.4cqw; }
+  .sl-e .handle { width:.45cqw; height:130%; border-radius:999px; background:var(--primary); }
+  .sl-e .rest { flex:1; height:100%; border-radius:.5cqw 999px 999px .5cqw; background:var(--surface-high); position:relative; }
+  .sl-e .rest::after { content:''; position:absolute; right:1cqw; top:50%; width:.45cqw; height:.45cqw; border-radius:50%; background:var(--primary); transform:translateY(-50%); }
+  /* classic thin slider */
+  .sl-c { display:flex; align-items:center; gap:.8cqw; height:2.6cqw; }
+  .sl-c .ms { font-size:1.4cqw; opacity:.8; }
+  .sl-c .trk { flex:1; height:.4cqw; border-radius:999px; background:var(--surface-high); position:relative; }
+  .sl-c .trk i { position:absolute; inset:0 auto 0 0; border-radius:999px; background:var(--primary); }
+  .sl-c .trk b { position:absolute; top:50%; width:1.5cqw; height:1.5cqw; border-radius:50%; background:#e8e8ea; transform:translate(-50%,-50%); box-shadow:0 .1cqw .3cqw rgba(0,0,0,.4); }
+
+  /* ---------- per-direction tokens ---------- */
+  /* A — Pixel-faithful (Android 16 / M3 Expressive defaults) */
+  .A { --wall:radial-gradient(120% 100% at 15% 0%,#3f7ea8 0%,#1b3d5a 45%,#0a1622 100%);
+       --surface:#111418; --surface-low:#181c20; --surface-container:#1d2024; --surface-high:#2a2e33; --on-surface:#e1e2e8;
+       --primary:#9ecaff; --on-primary:#003258; --primary-container:#1f4a72; --on-primary-container:#d1e4ff; --sec-cont:#3b4858; --on-sec-cont:#d7e3f8;
+       --icon-bg:#d1e4ff; --icon-fg:#003258;
+       --title-size:2.1cqw; --title-w:520; --clock-size:3.4cqw; --clock-w:420; --rond:100; --wdth:100; }
+  .A .bar { color:#fff; }
+  .A .bar .chip { background:rgba(10,14,18,.45); padding:.45cqw 1cqw; border-radius:999px; display:flex; gap:.6cqw; align-items:center; backdrop-filter:blur(8px); }
+  .A .win { border-radius:2.2cqw; box-shadow:0 1.5cqw 4cqw rgba(0,0,0,.5); }
+  .A .rail .it { border-radius:999px; } .A .rail .it.on { background:var(--sec-cont); color:var(--on-sec-cont); font-weight:650; }
+  .A .search { border-radius:999px; } .A .file { border-radius:1.4cqw; } .A .fab { border-radius:1.4cqw; }
+  .A .qs { border-radius:2.4cqw; } .A .tile { border-radius:999px; } .A .tile .ic { border-radius:50%; background:rgba(255,255,255,.12); } .A .tile.on .ic { background:var(--on-primary); color:var(--primary); }
+  .A .dock { border-radius:2.2cqw; background:rgba(29,32,36,.62); backdrop-filter:blur(14px); } .A .dock .app { border-radius:50%; }
+
+  /* B — Quiet professional */
+  .B { --wall:linear-gradient(165deg,#3a3f46 0%,#202327 55%,#141518 100%);
+       --surface:#18191b; --surface-low:#1e1f21; --surface-container:#222325; --surface-high:#2d2e31; --on-surface:#e4e3e3;
+       --primary:#a9bfd6; --on-primary:#15283a; --primary-container:#34465a; --on-primary-container:#d3e4f8; --sec-cont:#2f3337; --on-sec-cont:#e2e6ea;
+       --icon-bg:#2d2e31; --icon-fg:#c4ccd6;
+       --title-size:1.6cqw; --title-w:600; --clock-size:1.6cqw; --clock-w:600; --rond:0; --wdth:100; }
+  .B .bar { background:#101113; color:#e4e3e3; border-bottom:1px solid #26272a; }
+  .B .win { border-radius:.9cqw; box-shadow:0 .4cqw 1.6cqw rgba(0,0,0,.45); border:1px solid #2b2c2f; }
+  .B .rail .it { border-radius:.5cqw; } .B .rail .it.on { background:var(--sec-cont); font-weight:600; }
+  .B .search { border-radius:.5cqw; } .B .file { border-radius:.6cqw; background:transparent; border:1px solid #2d2e31; } .B .fab { border-radius:.6cqw; box-shadow:none; }
+  .B .qs { border-radius:1.1cqw; box-shadow:0 .6cqw 2cqw rgba(0,0,0,.5); border:1px solid #2d2e31; }
+  .B .tile { border-radius:.7cqw; } .B .tile .ic { width:auto; }
+  .B .dock { border-radius:1cqw; background:rgba(24,25,27,.92); border:1px solid #2d2e31; } .B .dock .app { border-radius:.7cqw; }
+
+  /* C — Full expressive */
+  .C { --wall:radial-gradient(110% 110% at 85% 0%,#b0679b 0%,#5b2c6f 40%,#1c0d27 100%);
+       --surface:#1c1420; --surface-low:#251b2a; --surface-container:#2c2131; --surface-high:#3a2d40; --on-surface:#f1e3f2;
+       --primary:#ffb0d6; --on-primary:#5c1140; --primary-container:#7d2b5c; --on-primary-container:#ffd8e8; --sec-cont:#ffd8e8; --on-sec-cont:#3d0a2a;
+       --icon-bg:#ffd8e8; --icon-fg:#5c1140;
+       --title-size:3cqw; --title-w:780; --clock-size:5.2cqw; --clock-w:820; --rond:100; --wdth:112; }
+  .C .bar { color:#fff; }
+  .C .bar .chip { background:var(--primary); color:var(--on-primary); padding:.45cqw 1cqw; border-radius:999px; display:flex; gap:.6cqw; align-items:center; font-weight:700; }
+  .C .bar .clockbig { font-size:1.6cqw; font-weight:800; letter-spacing:-.02em; font-variation-settings:'ROND' 100,'wdth' 115; }
+  .C .win { border-radius:3cqw; box-shadow:0 1.5cqw 4cqw rgba(0,0,0,.55); }
+  .C .rail .it { border-radius:999px; } .C .rail .it.on { background:var(--sec-cont); color:var(--on-sec-cont); font-weight:750; }
+  .C .search { border-radius:999px; }
+  .C .file { border-radius:2cqw .6cqw 2cqw 2cqw; } .C .file:nth-child(3n) { border-radius:50%; } .C .file:nth-child(4n+2) { border-radius:.6cqw 2cqw 2cqw 2cqw; }
+  .C .fab { border-radius:2.2cqw; padding:1.4cqw 2cqw; font-size:1.25cqw; }
+  .C .qs { border-radius:3cqw; background:linear-gradient(180deg,#3a2540,#2c2131); }
+  .C .tile { border-radius:1.6cqw 999px 999px 1.6cqw; } .C .tile .ic { border-radius:38% 62% 55% 45%/45% 40% 60% 55%; background:rgba(255,255,255,.14); } .C .tile.on .ic { background:var(--on-primary); color:var(--primary); }
+  .C .dock { border-radius:999px; background:rgba(44,33,49,.7); backdrop-filter:blur(14px); }
+  .C .dock .app:nth-child(1) { border-radius:30%; } .C .dock .app:nth-child(2) { clip-path:polygon(50% 0,61% 12%,77% 7%,80% 23%,96% 30%,88% 45%,96% 61%,80% 68%,77% 84%,61% 79%,50% 92%,39% 79%,23% 84%,20% 68%,4% 61%,12% 45%,4% 30%,20% 23%,23% 7%,39% 12%); border-radius:0; }
+  .C .dock .app:nth-child(3) { border-radius:50%; } .C .dock .app:nth-child(4) { border-radius:50% 50% 18% 50%; } .C .dock .app:nth-child(5) { border-radius:38% 62% 55% 45%/45% 40% 60% 55%; }
+
+  /* ---------- motion ---------- */
+  .desk.anim .win { animation:winIn var(--dw) var(--ew) both; }
+  .desk.anim .qs { animation:qsIn var(--dq) var(--eq) .1s both; }
+  .desk.anim .dock .app { animation:pop var(--dq) var(--eq) both; }
+  .desk.anim .dock .app:nth-child(2){animation-delay:.05s}.desk.anim .dock .app:nth-child(3){animation-delay:.1s}.desk.anim .dock .app:nth-child(4){animation-delay:.15s}.desk.anim .dock .app:nth-child(5){animation-delay:.2s}
+  .desk.anim .tile { animation:pop var(--dq) var(--eq) both; } .desk.anim .tile:nth-child(2){animation-delay:.2s} .desk.anim .tile:nth-child(3){animation-delay:.25s} .desk.anim .tile:nth-child(4){animation-delay:.3s}
+  @keyframes winIn { from { opacity:0; transform:scale(.8) translateY(8%); } to { opacity:1; transform:none; } }
+  @keyframes qsIn  { from { opacity:0; transform:scale(.6,.4); } to { opacity:1; transform:none; } }
+  @keyframes pop   { from { opacity:0; transform:scale(.3); } to { opacity:1; transform:none; } }
+  .A { --dw:.5s; --ew:cubic-bezier(.38,1.21,.22,1); --dq:.4s; --eq:cubic-bezier(.42,1.67,.21,.9); }
+  .B { --dw:.3s; --ew:cubic-bezier(.2,0,0,1); --dq:.25s; --eq:cubic-bezier(.2,0,0,1); }
+  .C { --dw:.7s; --ew:cubic-bezier(.39,1.29,.35,.98); --dq:.55s; --eq:cubic-bezier(.34,1.9,.3,.85); }
+
+  /* ---------- close-up controls row ---------- */
+  .zoom { display:grid; grid-template-columns:1.1fr 1fr 1.6fr 1.6fr; gap:22px; align-items:center; padding:22px 26px 26px; font-family:var(--ui); color:var(--on-surface); background:var(--surface); container-type:inline-size; }
+  .zoom .lbl { font-size:11px; letter-spacing:.08em; text-transform:uppercase; opacity:.55; margin-bottom:10px; font-weight:600; }
+  .zbtn { border:0; cursor:pointer; font-family:var(--ui); font-size:16px; font-weight:650; padding:16px 26px; background:var(--primary); color:var(--on-primary); display:inline-flex; gap:8px; align-items:center; }
+  .zbtn .ms { font-size:20px; }
+  .A .zbtn { border-radius:999px; transition:border-radius .35s cubic-bezier(.42,1.67,.21,.9), transform .35s cubic-bezier(.42,1.67,.21,.9); } .A .zbtn:active { border-radius:12px; transform:scale(.96); }
+  .B .zbtn { border-radius:8px; transition:background .15s; } .B .zbtn:active { background:#c0d2e6; }
+  .C .zbtn { border-radius:999px; padding:18px 30px; font-size:18px; font-weight:800; transition:border-radius .45s cubic-bezier(.34,1.9,.3,.85), transform .45s cubic-bezier(.34,1.9,.3,.85); } .C .zbtn:active { border-radius:8px; transform:scale(.9) rotate(-2deg); }
+  /* switch */
+  .sw { width:64px; height:38px; border-radius:999px; background:var(--primary); position:relative; cursor:pointer; }
+  .sw b { position:absolute; right:5px; top:5px; width:28px; height:28px; border-radius:50%; background:var(--on-primary); display:grid; place-items:center; color:var(--primary); transition:all .35s var(--eq); }
+  .sw b .ms { font-size:18px; }
+  .sw.off { background:var(--surface-high); outline:2px solid #888; outline-offset:-2px; } .sw.off b { right:30px; width:20px; height:20px; top:9px; background:#999; color:transparent; }
+  .B .sw { width:52px; height:30px; } .B .sw b { width:22px; height:22px; top:4px; right:4px; } .B .sw b .ms { display:none; } .B .sw.off b { right:26px; width:22px; height:22px; top:4px; background:#bbb; } .B .sw.off { outline:none; }
+  .C .sw { width:74px; height:44px; } .C .sw b { width:34px; height:34px; border-radius:38% 62% 55% 45%/45% 40% 60% 55%; } .C .sw b .ms { font-size:22px; } .C .sw.off b { right:36px; width:24px; height:24px; top:10px; }
+  /* zoomed slider */
+  .zoom .sl-e { height:44px; gap:6px; } .zoom .sl-e .act { padding-left:14px; } .zoom .sl-e .act .ms { font-size:22px; } .zoom .sl-e .handle { width:6px; } .zoom .sl-e .rest::after { width:6px; height:6px; right:14px; }
+  .zoom .sl-c { height:40px; gap:12px; } .zoom .sl-c .ms { font-size:22px; } .zoom .sl-c .trk { height:6px; } .zoom .sl-c .trk b { width:22px; height:22px; }
+  .C .zoom .sl-e { height:56px; }
+  /* progress */
+  .wave { overflow:hidden; width:100%; height:28px; display:block; }
+  .wave .p { stroke:var(--primary); stroke-width:5; fill:none; stroke-linecap:round; }
+  .wave .t { stroke:var(--surface-high); stroke-width:5; stroke-linecap:round; }
+  .wave .d { fill:var(--primary); }
+  .A .wave .p, .C .wave .p { animation:waveMove 1.2s linear infinite; }
+  .C .wave .p { stroke-width:7; } .C .wave .t { stroke-width:7; }
+  @keyframes waveMove { to { transform:translateX(-24px); } }
+  .flatprog { height:6px; border-radius:999px; background:var(--surface-high); overflow:hidden; } .flatprog i { display:block; height:100%; width:58%; background:var(--primary); border-radius:999px; }
+</style>
+
+
+<style>
+  /* Hybrid: A base + C's heavy clock, mixed shapes, bouncier springs */
+  .H { --clock-size:5.2cqw; --clock-w:820; --wdth:112; --title-size:2.6cqw; --title-w:700;
+       --dw:.7s; --ew:cubic-bezier(.39,1.29,.35,.98); --dq:.55s; --eq:cubic-bezier(.34,1.9,.3,.85); }
+  .H .bar .clockbig { font-size:1.6cqw; font-weight:800; letter-spacing:-.02em; font-variation-settings:'ROND' 100,'wdth' 115; color:#fff; }
+  .H .qs-date { text-align:right; line-height:1.3; }
+  .H .file { border-radius:1.4cqw; }
+  .H .file:nth-child(3n) { border-radius:50%; }
+  .H .file:nth-child(4n+2) { border-radius:.6cqw 2cqw 2cqw 2cqw; }
+  .H .tile .ic { border-radius:38% 62% 55% 45%/45% 40% 60% 55%; }
+  .H .dock .app:nth-child(1) { border-radius:30%; }
+  .H .dock .app:nth-child(2) { clip-path:polygon(50% 0,61% 12%,77% 7%,80% 23%,96% 30%,88% 45%,96% 61%,80% 68%,77% 84%,61% 79%,50% 92%,39% 79%,23% 84%,20% 68%,4% 61%,12% 45%,4% 30%,20% 23%,23% 7%,39% 12%); border-radius:0; }
+  .H .dock .app:nth-child(3) { border-radius:50%; }
+  .H .dock .app:nth-child(4) { border-radius:50% 50% 18% 50%; }
+  .H .dock .app:nth-child(5) { border-radius:38% 62% 55% 45%/45% 40% 60% 55%; }
+  .H .fab { border-radius:2.2cqw; }
+  .H .zbtn { transition:border-radius .45s cubic-bezier(.34,1.9,.3,.85), transform .45s cubic-bezier(.34,1.9,.3,.85); }
+  .H .zbtn:active { border-radius:10px; transform:scale(.92); }
+  .H .sw b { border-radius:38% 62% 55% 45%/45% 40% 60% 55%; }
+</style>
+<h2>A, with C's clock, shapes and motion</h2><p class="subtitle">Play the motion, press and hold <b>Create</b>, and click the switch. Tell me what to change, or say it's right.</p><div class="dirs">
+<div class="dir A H selected" data-choice="A+C-hybrid" onclick="toggleSelect(this)">
+  <div class="dir-head"><div><h3>A + C · Pixel-faithful, more expressive</h3><p>A's palette, glass chips, sliders and tiles, plus C's big heavy clock (top bar and Quick Settings), mixed shapes (scallop, blob and asymmetric icons and files) and bouncier springs.</p></div>
+    <button class="play" onclick="event.stopPropagation();replay(this)"><span class="ms">replay</span>Play motion</button></div>
+  <div class="desk">
+    <div class="wall"></div>
+    <div class="bar"><div class="grp"><span class="clockbig">12:40</span></div><div class="grp"><div class="chip"><span class="ms">grid_view</span>Activities</div></div><div class="grp"><div class="chip"><span class="ms">wifi</span><span class="ms">volume_up</span><span class="ms">battery_5_bar</span>82%</div></div></div>
+    <div class="win">
+      <div class="rail"><div class="it on"><span class="ms">home</span>Home</div><div class="it"><span class="ms">schedule</span>Recent</div><div class="it"><span class="ms">star</span>Starred</div><div class="it"><span class="ms">download</span>Downloads</div><div class="it"><span class="ms">delete</span>Trash</div></div>
+      <div class="fmain"><div class="tb"><h4>Home</h4><div class="search"><span class="ms">search</span>Search files</div></div>
+        <div class="grid"><div class="file"><span class="ms">folder</span>Documents</div><div class="file"><span class="ms">folder</span>Pictures</div><div class="file"><span class="ms">folder</span>Projects</div><div class="file"><span class="ms">folder</span>Music</div><div class="file"><span class="ms">description</span>notes.md</div><div class="file"><span class="ms">image</span>wall.png</div><div class="file"><span class="ms">folder_zip</span>build.zip</div><div class="file"><span class="ms">movie</span>demo.mp4</div></div>
+        <svg class="prog wave" viewBox="0 0 300 28" preserveAspectRatio="none"><path class="p" d="M4 14 q6 -8 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0"/><line class="t" x1="190" y1="14" x2="294" y2="14"/></svg>
+        <div class="fab"><span class="ms">add</span>New</div></div>
+    </div>
+    <div class="qs"><div class="qs-top"><div class="qs-clock">12:40</div><div class="qs-date">Wednesday<br>2 December</div></div>
+      <div class="sl-e"><div class="act" style="width:58%"><span class="ms">light_mode</span></div><div class="handle"></div><div class="rest"></div></div>
+      <div class="sl-e"><div class="act" style="width:35%"><span class="ms">volume_up</span></div><div class="handle"></div><div class="rest"></div></div>
+      <div class="tiles"><div class="tile on"><div class="ic"><span class="ms">wifi</span></div><div>Wi-Fi<small>Home 5G</small></div></div><div class="tile on"><div class="ic"><span class="ms">bluetooth</span></div><div>Bluetooth<small>Pixel Buds</small></div></div><div class="tile"><div class="ic"><span class="ms">dark_mode</span></div><div>Dark style<small>On</small></div></div><div class="tile"><div class="ic"><span class="ms">do_not_disturb_on</span></div><div>Do not disturb<small>Off</small></div></div></div></div>
+    <div class="dock"><div class="app"><span class="ms">folder</span></div><div class="app"><span class="ms">public</span></div><div class="app"><span class="ms">terminal</span></div><div class="app"><span class="ms">mail</span></div><div class="app"><span class="ms">settings</span></div></div>
+  </div>
+  <div class="zoom" onclick="event.stopPropagation()">
+    <div><div class="lbl">Button · press &amp; hold</div><button class="zbtn"><span class="ms">add</span>Create</button></div>
+    <div><div class="lbl">Switch</div><div class="sw" onclick="this.classList.toggle('off')"><b><span class="ms">check</span></b></div></div>
+    <div><div class="lbl">Slider</div><div class="sl-e"><div class="act" style="width:55%"><span class="ms">volume_up</span></div><div class="handle"></div><div class="rest"></div></div></div>
+    <div><div class="lbl">Progress</div><svg class="wave" viewBox="0 0 300 28" preserveAspectRatio="none"><path class="p" d="M4 14 q6 -8 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0"/><line class="t" x1="190" y1="14" x2="294" y2="14"/><circle class="d" cx="294" cy="14" r="3"/></svg></div>
+  </div>
+</div>
+
+</div>
+<script>
+  function replay(btn) {
+    const d = btn.closest('.dir').querySelector('.desk');
+    d.classList.remove('anim'); void d.offsetWidth; d.classList.add('anim');
+  }
+  document.querySelectorAll('.desk').forEach(d => d.classList.add('anim'));
+</script>

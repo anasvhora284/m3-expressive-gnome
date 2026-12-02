@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <enum id="org.gnome.shell.extensions.m3-expressive.color-source">
+    <value nick="wallpaper" value="0"/>
+    <value nick="custom" value="1"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.m3-expressive.variant">
+    <value nick="tonal_spot" value="0"/>
+    <value nick="expressive" value="1"/>
+    <value nick="vibrant" value="2"/>
+    <value nick="neutral" value="3"/>
+    <value nick="content" value="4"/>
+    <value nick="fidelity" value="5"/>
+    <value nick="monochrome" value="6"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.m3-expressive.motion">
+    <value nick="expressive" value="0"/>
+    <value nick="standard" value="1"/>
+    <value nick="off" value="2"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.m3-expressive.clock-position">
+    <value nick="left" value="0"/>
+    <value nick="center" value="1"/>
+  </enum>
+  <schema id="org.gnome.shell.extensions.m3-expressive" path="/org/gnome/shell/extensions/m3-expressive/">
+    <key name="color-source" enum="org.gnome.shell.extensions.m3-expressive.color-source">
+      <default>'wallpaper'</default>
+      <summary>Where the accent color comes from</summary>
+    </key>
+    <key name="custom-color" type="s">
+      <default>'#4285f4'</default>
+      <summary>Source color when color-source is custom</summary>
+    </key>
+    <key name="variant" enum="org.gnome.shell.extensions.m3-expressive.variant">
+      <default>'tonal_spot'</default>
+      <summary>Material color scheme style</summary>
+    </key>
+    <key name="contrast" type="d">
+      <range min="-1" max="1"/>
+      <default>0</default>
+      <summary>Contrast level (-1 low, 0 standard, 1 high)</summary>
+    </key>
+    <key name="theme-shell" type="b">
+      <default>true</default>
+      <summary>Style the GNOME Shell</summary>
+    </key>
+    <key name="theme-gtk" type="b">
+      <default>true</default>
+      <summary>Color GTK3 and GTK4/libadwaita apps</summary>
+    </key>
+    <key name="motion" enum="org.gnome.shell.extensions.m3-expressive.motion">
+      <default>'expressive'</default>
+      <summary>Animation style</summary>
+    </key>
+    <key name="heavy-clock" type="b">
+      <default>true</default>
+      <summary>Use the heavy, wide expressive clock</summary>
+    </key>
+    <key name="clock-position" enum="org.gnome.shell.extensions.m3-expressive.clock-position">
+      <default>'left'</default>
+      <summary>Where the top bar clock sits</summary>
+    </key>
+    <key name="quick-settings-clock" type="b">
+      <default>true</default>
+      <summary>Show a big clock at the top of Quick Settings</summary>
+    </key>
+    <key name="source-cache" type="s">
+      <default>''</default>
+      <summary>Internal: "path|mtime|#color" of the last analyzed wallpaper</summary>
+    </key>
+  </schema>
+</schemalist>
