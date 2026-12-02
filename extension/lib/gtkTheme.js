@@ -184,6 +184,26 @@ tabbar tab:selected, tabbox tab:selected { background-color: ${s['secondary-cont
 .view-switcher > button:checked, viewswitcher button.toggle:checked { background-color: ${s['secondary-container']}; color: ${s['on-secondary-container']}; }
 .toolbar .toggle:checked, button.toggle:checked { background-color: ${s['secondary-container']}; color: ${s['on-secondary-container']}; }
 
+/* Lists as M3 segmented cards: separate rows with a thin gap, big outer corners and small
+   inner ones (Settings, preference pages, Files lists). */
+list.boxed-list, .boxed-list { background: none; box-shadow: none; border: none; outline: none; }
+.boxed-list > row, list.boxed-list > row {
+  background-color: ${s['surface-container-high']};
+  border: none;
+  border-radius: 6px;
+  margin: 0 0 2px 0;
+}
+.boxed-list > row:first-child { border-top-left-radius: 22px; border-top-right-radius: 22px; }
+.boxed-list > row:last-child { border-bottom-left-radius: 22px; border-bottom-right-radius: 22px; margin-bottom: 0; }
+.boxed-list > row:only-child { border-radius: 22px; }
+.boxed-list > row.activatable:hover { background-color: color-mix(in srgb, ${s['surface-container-high']}, ${s['on-surface']} 8%); }
+.boxed-list > row.activatable:active { background-color: color-mix(in srgb, ${s['surface-container-high']}, ${s['on-surface']} 12%); }
+.boxed-list > row.expander { border-radius: 6px; }
+.boxed-list > row + row { border-top: none; }
+row.activatable:focus-visible, button:focus-visible, entry:focus-within { outline: 2px solid ${s['primary']}; outline-offset: 1px; }
+headerbar entry, headerbar searchentry, headerbar .search { border-radius: 999px; }
+preferencesgroup > box > label.title, .heading { font-weight: 700; }
+
 /* Dialogs and banners. */
 window.dialog.message, window.messagedialog, window.dialog { border-radius: 28px; }
 banner > revealer > widget { border-radius: 16px; }
