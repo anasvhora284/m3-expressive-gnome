@@ -10,6 +10,7 @@ const isTray = btn => !!btn?.child?.has_style_class_name?.('appindicator-box') |
 export class Tray {
     enable() {
         this._tagged = new Set();
+        this._watched = new Map();
         this._ids = [];
         for (const name of ['_leftBox', '_centerBox', '_rightBox']) {
             const box = Main.panel[name];
@@ -24,7 +25,12 @@ export class Tray {
     _scan() {
         const BOXES = ['_leftBox', '_centerBox', '_rightBox'];
         for (const name of BOXES) {
-            const buttons = (Main.panel[name]?.get_children() ?? []).map(bin => bin.child ?? bin);
+            const bins = (Main.panel[name]?.get_children() ?? []).filter(b => {
+                if (!this._watched.has(b)) // hidden items must not split a run: rescan when one toggles
+                    this._watched.set(b, b.connect('notify::visible', () => this._scan()));
+                return b.visible;
+            });
+            const buttons = bins.map(bin => bin.child ?? bin);
             // Runs of consecutive tray buttons share one pill.
             let run = [];
             const close = () => {
@@ -60,6 +66,10 @@ export class Tray {
                     btn.remove_style_class_name(c);
             } catch {} // already destroyed
         }
+        for (const [b, id] of this._watched ?? []) {
+            try { b.disconnect(id); } catch {} // already destroyed
+        }
+        this._watched?.clear();
         this._ids = [];
         this._tagged?.clear();
     }
