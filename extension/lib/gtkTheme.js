@@ -196,8 +196,8 @@ list.boxed-list, .boxed-list { background: none; box-shadow: none; border: none;
 .boxed-list > row:first-child { border-top-left-radius: 22px; border-top-right-radius: 22px; }
 .boxed-list > row:last-child { border-bottom-left-radius: 22px; border-bottom-right-radius: 22px; margin-bottom: 0; }
 .boxed-list > row:only-child { border-radius: 22px; }
-.boxed-list > row.activatable:hover { background-color: color-mix(in srgb, ${s['surface-container-high']}, ${s['on-surface']} 8%); }
-.boxed-list > row.activatable:active { background-color: color-mix(in srgb, ${s['surface-container-high']}, ${s['on-surface']} 12%); }
+.boxed-list > row.activatable:hover { background-color: ${rgba(s['on-surface'], 0.08)}; }
+.boxed-list > row.activatable:active { background-color: ${rgba(s['on-surface'], 0.12)}; }
 .boxed-list > row.expander { border-radius: 6px; }
 .boxed-list > row + row { border-top: none; }
 row.activatable:focus-visible, button:focus-visible, entry:focus-within { outline: 2px solid ${s['primary']}; outline-offset: 1px; }
