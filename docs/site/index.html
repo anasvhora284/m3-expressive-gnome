@@ -5,70 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Material 3 Expressive for GNOME</title>
 <meta name="description" content="Material You colors, Android 16-style Quick Settings, spring motion and matching GTK apps for the GNOME desktop.">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23ffb68a'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%234a2000'/%3E%3C/svg%3E">
 </head>
 <body>
-<header class="top"><div class="wrap bar">
-<a class="brand" href="#top">M3 Expressive for GNOME</a>
-<nav aria-label="Main"><a href="#features">Features</a><a href="#apps">Apps</a><a href="#install">Install</a><a href="#credits">Credits</a></nav>
-<a class="pill tonal" href="https://github.com/anasvhora284/m3-expressive-gnome">GitHub</a>
-</div></header>
-<main id="top">
-<div class="wrap hero">
-<h1>Material 3 Expressive for GNOME</h1>
-<p class="lead">Material 3 Expressive for the GNOME desktop: Material You colors from your wallpaper, Android 16-style Quick Settings, a big expressive clock, spring motion, and matching GTK apps. One extension, no sudo, and it steps aside cleanly when you turn it off.</p>
-<div class="btns"><a class="pill fill" href="https://github.com/anasvhora284/m3-expressive-gnome">Get the code</a><a class="pill" href="#install">Install steps</a></div>
-<div class="shot"><img src="../screenshots/quick-settings.png" width="1600" height="900" alt="GNOME desktop with the extension enabled, showing Quick Settings with pill tiles, a thick slider and the large expressive clock"></div>
-</div>
-
-<section id="features"><div class="wrap">
-<h2>What you get</h2>
-<p class="sub">One extension that re-colors and reshapes the Shell and your apps.</p>
-<div class="grid">
-<div class="card"><h3>Material You colors</h3><p>A source color is picked from your wallpaper (or set by hand) and turned into a full M3 scheme with Google's color library, 2025 spec. Seven styles: tonal spot, expressive, vibrant, neutral, content, fidelity, monochrome. Change the wallpaper and everything re-colors.</p></div>
-<div class="card"><h3>The Shell, M3 Expressive</h3><p>See-through top bar with pill chips, a heavy wide clock (Google Sans Flex), Quick Settings with pill tiles, split buttons and the thick M3E slider, plus calendar, menus, notifications, pop-ups, overview, search, dialogs, switches, a grouped system-tray pill and the lock screen.</p></div>
-<div class="card"><h3>Spring motion</h3><p>Menus, Quick Settings, notifications, pop-ups and windows move on M3 Expressive springs (Expressive bounces, Standard doesn't). Turned off by GNOME's Reduce animation.</p></div>
-<div class="card"><h3>Apps that match</h3><p>GTK4/libadwaita apps get the same colors and M3 shapes: pill buttons, M3 switches and sliders, segmented list cards and rounder popovers. GTK3 apps get the colors. Light and dark follow GNOME's style setting.</p></div>
-<div class="card"><h3>Shapes</h3><p>App-grid icons on squircle, circle, rounded, square, or cut shapes (cookie, sunny, flower, clover); Quick Settings tiles morph when toggled; slider thickness is adjustable; the screenshot tool becomes a floating toolbar.</p></div>
-<div class="card"><h3>Icons</h3><p>Pick any installed icon theme from the same settings window.</p></div>
-</div></div></section>
-
-<section id="apps"><div class="wrap">
-<h2>Apps</h2>
-<p class="sub">Screenshots from the extension running on GNOME 46.</p>
-<div class="grid">
-<figure><img loading="lazy" src="../screenshots/calendar.png" width="900" height="640" alt="Calendar and notifications panel in the Material 3 Expressive style"><figcaption>Calendar and notifications</figcaption></figure>
-<figure><img loading="lazy" src="../screenshots/apps-dark.png" width="719" height="860" alt="GTK4 apps in dark mode with pill buttons, M3 switches and segmented list cards"><figcaption>Apps (dark)</figcaption></figure>
-<figure><img loading="lazy" src="../screenshots/apps-light.png" width="719" height="860" alt="The same GTK4 apps in light mode with matching Material You colors"><figcaption>Apps (light)</figcaption></figure>
-</div>
-<div class="grid gallery">
-<figure><img loading="lazy" src="../screenshots/preferences.png" width="680" height="820" alt="The extension's settings window"><figcaption>Preferences: colors, shapes, icon theme</figcaption></figure>
-<figure><img loading="lazy" src="../screenshots/overview.png" width="1600" height="900" alt="GNOME overview with the app grid and search in the Expressive style"><figcaption>Overview</figcaption></figure>
-</div>
-</div></section>
-
-<section id="install"><div class="wrap">
-<h2>Install</h2>
-<p class="sub">No sudo. The installer downloads Google Sans Flex (SIL Open Font License, checksum-verified), installs the extension for your user and enables it.</p>
-<pre><code>git clone https://github.com/anasvhora284/m3-expressive-gnome
-cd m3-expressive-gnome
-./install.sh</code></pre>
-<p>On X11, press Alt+F2, type <code>r</code> and press Enter if GNOME asks to reload; on Wayland, log out and back in once.</p>
-<h3>Uninstall</h3>
-<pre><code>./uninstall.sh</code></pre>
-<p class="note"><strong>Compatibility.</strong> Built and tested on GNOME 46 (Ubuntu 24.04). GNOME 45, 47 and 48 are declared and expected to work, but haven't been tested yet: reports welcome.</p>
-</div></section>
-
-<section id="credits"><div class="wrap">
-<h2>Credits and licence</h2>
-<ul class="cred">
-<li>material-color-utilities by Google, Apache-2.0 (vendored).</li>
-<li>Google Sans Flex, SIL Open Font License 1.1 (downloaded at install).</li>
-<li>Screenshot wallpaper: <em>Fuji san</em> by amaral, from Ubuntu's wallpaper collection.</li>
-</ul>
-<p>Extension by Anas Vhora. Licence: GPL-3.0-or-later.</p>
-</div></section>
-</main>
-<footer><div class="wrap"><p>Sample site for the M3 Expressive for GNOME extension. <a href="https://github.com/anasvhora284/m3-expressive-gnome">GitHub</a></p></div></footer>
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
