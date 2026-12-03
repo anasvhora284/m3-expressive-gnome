@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import quickSettings from './assets/quick-settings.png'
-import calendar from './assets/calendar.png'
-import appsDark from './assets/apps-dark.png'
-import appsLight from './assets/apps-light.png'
-import preferences from './assets/preferences.png'
-import overview from './assets/overview.png'
+import quickSettings from './assets/quick-settings.webp'
+import calendar from './assets/calendar.webp'
+import appsDark from './assets/apps-dark.webp'
+import appsLight from './assets/apps-light.webp'
+import preferences from './assets/preferences.webp'
+import overview from './assets/overview.webp'
 
 const GH = 'https://github.com/anasvhora284/m3-expressive-gnome'
 const CMD = `git clone ${GH}\ncd m3-expressive-gnome\n./install.sh`
@@ -40,9 +40,11 @@ const features = [
   ['Icons', 'Pick any installed icon theme from the same settings window.'],
 ]
 
-const Shot = ({ src, w, h, alt, cap, delay }) => (
-  <Reveal as="figure" delay={delay}>
-    <img loading="lazy" src={src} width={w} height={h} alt={alt} />
+const links = <><a href="#features">Features</a><a href="#apps">Apps</a><a href="#install">Install</a><a href="#credits">Credits</a></>
+
+const Shot = ({ src, w, h, alt, cap, delay, className }) => (
+  <Reveal as="figure" className={className} delay={delay}>
+    <div className="frame"><img loading="lazy" src={src} width={w} height={h} alt={alt} /></div>
     <figcaption>{cap}</figcaption>
   </Reveal>
 )
@@ -69,9 +71,11 @@ export default function App() {
     <>
       <header className="top"><div className="wrap bar">
         <a className="brand" href="#top">M3 Expressive for GNOME</a>
-        <nav aria-label="Main">
-          <a href="#features">Features</a><a href="#apps">Apps</a><a href="#install">Install</a><a href="#credits">Credits</a>
-        </nav>
+        <nav className="links" aria-label="Main">{links}</nav>
+        <details className="menu">
+          <summary>Menu</summary>
+          <nav aria-label="Main (menu)" onClick={(e) => { if (e.target.closest('a')) e.currentTarget.closest('details').removeAttribute('open') }}>{links}</nav>
+        </details>
         <a className="pill tonal" href={GH} target="_blank" rel="noopener">GitHub</a>
       </div></header>
       <main id="top">
@@ -95,14 +99,12 @@ export default function App() {
         <section id="apps"><div className="wrap">
           <h2>Apps</h2>
           <p className="sub">Screenshots from the extension running on GNOME 46.</p>
-          <div className="grid">
-            <Shot src={calendar} w="900" h="640" alt="Calendar and notifications panel in the Material 3 Expressive style" cap="Calendar and notifications" />
-            <Shot src={appsDark} w="719" h="860" alt="GTK4 apps in dark mode with pill buttons, M3 switches and segmented list cards" cap="Apps (dark)" delay={80} />
-            <Shot src={appsLight} w="719" h="860" alt="The same GTK4 apps in light mode with matching Material You colors" cap="Apps (light)" delay={160} />
-          </div>
-          <div className="grid gallery">
-            <Shot src={preferences} w="680" h="820" alt="The extension's settings window with the tabs Colors, Shapes, Motion, Apps and About" cap="Preferences: colors, shapes, motion and apps" />
-            <Shot src={overview} w="1600" h="900" alt="GNOME overview with the app grid and search in the Expressive style" cap="Overview" delay={80} />
+          <div className="gallery">
+            <Shot className="feat" src={overview} w="1600" h="900" alt="GNOME overview with the app grid and search in the Expressive style" cap="Overview" />
+            <Shot className="side" src={preferences} w="680" h="820" alt="The extension's settings window with the tabs Colors, Shapes, Motion, Apps and About" cap="Preferences: colors, shapes, motion and apps" delay={80} />
+            <Shot className="main" src={calendar} w="900" h="640" alt="Calendar and notifications panel in the Material 3 Expressive style" cap="Calendar and notifications" delay={160} />
+            <Shot className="half" src={appsDark} w="719" h="860" alt="GTK4 apps in dark mode with pill buttons, M3 switches and segmented list cards" cap="Apps (dark)" delay={240} />
+            <Shot className="half" src={appsLight} w="719" h="860" alt="The same GTK4 apps in light mode with matching Material You colors" cap="Apps (light)" delay={320} />
           </div>
         </div></section>
 
