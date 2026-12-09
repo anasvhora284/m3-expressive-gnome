@@ -293,6 +293,7 @@
   color: {{on-secondary-container}};
   font-weight: 700;
 }
+.notification-buttons-bin { padding: 4px 12px 12px; spacing: 8px; }
 .notification-button:hover { background-color: {{primary}}; color: {{on-primary}}; }
 
 /* ───────────── OSD (volume, brightness) ───────────── */
@@ -446,17 +447,20 @@ StEntry StLabel.hint-text { color: {{on-surface-variant}}; }
   border-radius: 32px;
   border: none;
 }
-.modal-dialog .modal-dialog-content-box { padding: 28px 28px 12px; }
+.modal-dialog .modal-dialog-content-box { margin: 20px 28px 8px; spacing: 16px; }
+.modal-dialog .message-dialog-content { spacing: 8px; }
 .message-dialog-content .message-dialog-title { font-weight: 800; color: {{on-surface}}; }
 .message-dialog-content .message-dialog-description { color: {{on-surface-variant}}; }
 .modal-dialog .modal-dialog-linked-button {
   border-radius: 999px;
-  margin: 0 6px 16px;
+  margin: 0 6px 16px !important;
   padding: 12px 18px;
   background-color: {{surface-container-highest}};
   color: {{primary}};
   font-weight: 700;
 }
+.modal-dialog .modal-dialog-linked-button:first-child { margin-left: 16px !important; }
+.modal-dialog .modal-dialog-linked-button:last-child { margin-right: 16px !important; }
 .modal-dialog .modal-dialog-linked-button:hover { background-color: {{surface-bright}}; }
 
 /* ───────────── Workspace thumbnails ───────────── */
