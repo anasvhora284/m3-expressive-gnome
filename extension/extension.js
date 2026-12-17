@@ -96,6 +96,7 @@ export default class M3Expressive extends Extension {
         const hex = await this._analyze(path);
         if (!this._settings)
             return null; // disabled while we waited
+        console.log(`m3-expressive: source ${hex ?? `${FALLBACK_SOURCE} (fallback, no colorful pixels)`} from ${path}`);
         if (hex)
             this._settings.set_string('source-cache', key + hex);
         return argbFromHex(hex ?? FALLBACK_SOURCE);
