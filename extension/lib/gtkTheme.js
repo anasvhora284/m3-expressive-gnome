@@ -206,6 +206,16 @@ preferencesgroup > box > label.title, .heading { font-weight: 700; }
 
 /* Dialogs and banners. */
 window.dialog.message, window.messagedialog, window.dialog { border-radius: 28px; }
+/* Alert responses: inset pills instead of edge-to-edge cells split by separator lines. */
+window.messagedialog .response-area > separator, dialog.alert .response-area > separator { background: none; }
+window.messagedialog .response-area > button, dialog.alert .response-area > button {
+  border-radius: 999px; margin: 0 4px 18px; background-color: ${s['surface-container-highest']};
+}
+window.messagedialog .response-area > button:hover, dialog.alert .response-area > button:hover { background-color: ${s['surface-bright']}; }
+window.messagedialog .response-area:not(.compact) > button:first-child, dialog.alert .response-area:not(.compact) > button:first-child { margin-left: 18px; }
+window.messagedialog .response-area:not(.compact) > button:last-child, dialog.alert .response-area:not(.compact) > button:last-child { margin-right: 18px; }
+window.messagedialog .response-area.compact > button, dialog.alert .response-area.compact > button { margin: 0 18px 8px; }
+window.messagedialog .response-area.compact > button:first-child, dialog.alert .response-area.compact > button:first-child { margin-bottom: 18px; }
 banner > revealer > widget { border-radius: 16px; }
 toast { border-radius: 999px; }
 .osd, .app-notification { border-radius: 20px; }
