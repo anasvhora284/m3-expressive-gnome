@@ -63,7 +63,8 @@ of your `gtk.css` files.
 
 - Your Shell theme (default, Yaru, or a User Themes theme) stays loaded underneath.
   Turning the extension off, or any part of it, brings it straight back.
-- App colors live in a clearly marked block at the end of `~/.config/gtk-3.0/gtk.css`
+- App theming is opt-in in the extensions.gnome.org build and switched on by `install.sh`.
+  App colors live in a clearly marked block at the end of `~/.config/gtk-3.0/gtk.css`
   and `~/.config/gtk-4.0/gtk.css`. Your own lines are never touched, the block is
   removed on disable, and the original file is backed up once as
   `gtk.css.m3-expressive.bak`.

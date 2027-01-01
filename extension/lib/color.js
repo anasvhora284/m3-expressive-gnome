@@ -1,5 +1,6 @@
 // Wallpaper -> source color -> Material 3 scheme.
 // The scheme math is pure. Only sourceFromImage()/wallpaperPath() touch the system.
+import Gio from 'gi://Gio';
 import GdkPixbuf from 'gi://GdkPixbuf';
 import GLib from 'gi://GLib';
 
@@ -66,15 +67,8 @@ export function sourceFromPixels(argbPixels) {
     return best;
 }
 
-/** @returns {number|null} source ARGB, or null if the image can't be read */
-export function sourceFromImage(path) {
-    let pb;
-    try {
-        // 128px is plenty for quantizing and keeps this to a few ms.
-        pb = GdkPixbuf.Pixbuf.new_from_file_at_scale(path, 128, 128, true);
-    } catch {
-        return null;
-    }
+/** @returns {number|null} source ARGB from a (small) pixbuf, or null if it has no usable pixels */
+function sourceFromPixbuf(pb) {
     const {width, height, rowstride} = pb;
     const n = pb.get_n_channels();
     const alpha = pb.get_has_alpha();
@@ -89,6 +83,45 @@ export function sourceFromImage(path) {
         }
     }
     return argb.length ? sourceFromPixels(argb) : null;
+}
+
+// 128px is plenty for quantizing and keeps that step to a few ms.
+const SAMPLE = 128;
+
+/** @returns {number|null} source ARGB, or null if the image can't be read */
+export function sourceFromImage(path) {
+    try {
+        return sourceFromPixbuf(GdkPixbuf.Pixbuf.new_from_file_at_scale(path, SAMPLE, SAMPLE, true));
+    } catch {
+        return null;
+    }
+}
+
+/**
+ * Same, but the slow part (decoding a 4K wallpaper) runs in GdkPixbuf's worker thread,
+ * so the Shell's main loop never blocks.
+ * @param {import('gi://Gio').Cancellable} [cancellable]
+ * @returns {Promise<number|null>}
+ */
+export function sourceFromImageAsync(path, cancellable = null) {
+    return new Promise(resolve => {
+        let stream;
+        try {
+            stream = Gio.File.new_for_path(path).read(null);
+        } catch {
+            resolve(null);
+            return;
+        }
+        GdkPixbuf.Pixbuf.new_from_stream_at_scale_async(stream, SAMPLE, SAMPLE, true, cancellable, (_, res) => {
+            try {
+                resolve(sourceFromPixbuf(GdkPixbuf.Pixbuf.new_from_stream_finish(res)));
+            } catch {
+                resolve(null);
+            } finally {
+                stream.close_async(GLib.PRIORITY_DEFAULT, null, null);
+            }
+        });
+    });
 }
 
 /**

@@ -319,7 +319,7 @@ export default class M3ExpressivePrefs extends ExtensionPreferences {
         });
         parts.add(switchRow(s, 'theme-shell', 'GNOME Shell', 'Top bar, Quick Settings, menus, notifications, overview'));
         parts.add(switchRow(s, 'theme-gtk', 'Apps (GTK3 and GTK4)',
-            'Adds a marked block to your gtk.css; your own content is never touched'));
+            'Off by default. On: writes a marked block to ~/.config/gtk-3.0 and gtk-4.0 gtk.css. Your own lines are never touched, and the block is removed when you turn this off'));
         const gtkShapes = switchRow(s, 'gtk-shapes', 'App shapes',
             'Pill buttons, M3 switches and sliders in GTK4 apps (GTK3 apps get colors only)');
         s.bind('theme-gtk', gtkShapes, 'sensitive', Gio.SettingsBindFlags.GET);

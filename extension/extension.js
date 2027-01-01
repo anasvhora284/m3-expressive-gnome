@@ -4,7 +4,7 @@ import GLib from 'gi://GLib';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Config from 'resource:///org/gnome/shell/misc/config.js';
 
-import {schemeFor, wallpaperPath, argbFromHex, hexFromArgb, FALLBACK_SOURCE} from './lib/color.js';
+import {schemeFor, wallpaperPath, sourceFromImageAsync, argbFromHex, hexFromArgb, FALLBACK_SOURCE} from './lib/color.js';
 import {GtkTheme, gtkCss} from './lib/gtkTheme.js';
 import {ShellTheme} from './lib/shellTheme.js';
 import {Clock} from './lib/clock.js';
@@ -55,27 +55,6 @@ export default class M3Expressive extends Extension {
         });
     }
 
-    /** Runs the wallpaper analysis in a child process (it takes a second on 4K images). */
-    _analyze(path) {
-        return new Promise(resolve => {
-            try {
-                const proc = Gio.Subprocess.new(
-                    ['gjs', '-m', `${this.path}/lib/sourceWorker.js`, path],
-                    Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_SILENCE);
-                proc.communicate_utf8_async(null, this._cancel, (p, res) => {
-                    try {
-                        const [, out] = p.communicate_utf8_finish(res);
-                        resolve(/^#[0-9a-f]{6}$/i.test(out?.trim() ?? '') ? out.trim() : null);
-                    } catch {
-                        resolve(null);
-                    }
-                });
-            } catch {
-                resolve(null);
-            }
-        });
-    }
-
     /** Source color: custom, or the wallpaper's (cached by path + mtime so login stays fast). */
     async _source(darkApps) {
         if (this._settings.get_string('color-source') === 'custom')
@@ -93,7 +72,8 @@ export default class M3Expressive extends Extension {
         const cached = this._settings.get_string('source-cache');
         if (cached.startsWith(key))
             return argbFromHex(cached.slice(key.length));
-        const hex = await this._analyze(path);
+        const argb = await sourceFromImageAsync(path, this._cancel);
+        const hex = argb === null ? null : hexFromArgb(argb);
         if (!this._settings)
             return null; // disabled while we waited
         console.log(`m3-expressive: source ${hex ?? `${FALLBACK_SOURCE} (fallback, no colorful pixels)`} from ${path}`);

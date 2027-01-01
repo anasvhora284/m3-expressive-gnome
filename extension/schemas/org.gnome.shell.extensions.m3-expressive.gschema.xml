@@ -45,7 +45,7 @@
       <summary>Style the GNOME Shell</summary>
     </key>
     <key name="theme-gtk" type="b">
-      <default>true</default>
+      <default>false</default>
       <summary>Color GTK3 and GTK4/libadwaita apps</summary>
     </key>
     <key name="icon-shape" type="s">

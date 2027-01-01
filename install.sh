@@ -42,6 +42,13 @@ gnome-extensions pack extension --force --out-dir "$pack" \
 gnome-extensions install --force "$pack/$UUID.shell-extension.zip"
 rm -rf "$pack"
 
+# The store build leaves app theming off; this installer is the full version, so turn it on
+# unless the user has already chosen.
+dir="${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions/$UUID"
+if [ -z "$(dconf read /org/gnome/shell/extensions/m3-expressive/theme-gtk 2>/dev/null)" ]; then
+    gsettings --schemadir "$dir/schemas" set org.gnome.shell.extensions.m3-expressive theme-gtk true || true
+fi
+
 if gnome-extensions enable "$UUID" 2>/dev/null; then
     say "Enabled. Done!"
 else

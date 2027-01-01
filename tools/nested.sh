@@ -114,6 +114,8 @@ gsettings set org.gnome.desktop.interface color-scheme prefer-dark
 gsettings set org.gnome.desktop.background picture-uri "\${M3E_WALL:-$(gsettings get org.gnome.desktop.background picture-uri | tr -d "'")}"
 gsettings set org.gnome.desktop.background picture-uri-dark "\${M3E_WALL:-$(gsettings get org.gnome.desktop.background picture-uri-dark | tr -d "'")}"
 gsettings set org.gnome.shell welcome-dialog-last-shown-version '999'
+# The extension ships with app theming off (store build); the tests exercise the full version.
+gsettings --schemadir $REPO/extension/schemas set org.gnome.shell.extensions.m3-expressive theme-gtk true
 # No file indexing: a fresh index per run would crawl the whole home folder.
 gsettings set org.freedesktop.Tracker3.Miner.Files index-recursive-directories "[]"
 gsettings set org.freedesktop.Tracker3.Miner.Files index-single-directories "[]"
