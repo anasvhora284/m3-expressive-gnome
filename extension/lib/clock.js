@@ -114,7 +114,6 @@ export class Clock {
         this._undo.push(() => {
             undoFont();
             wall.disconnect(dateId);
-            wall.run_dispose();
             header.destroy();
         });
     }

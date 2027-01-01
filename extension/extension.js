@@ -159,6 +159,8 @@ export default class M3Expressive extends Extension {
     }
 
     disable() {
+        // The `unlock-dialog` session mode is declared only so the lock screen clock and password
+        // field share this stylesheet; everything below is undone here, including on lock.
         this._cancel?.cancel();
         this._cancel = null;
         if (this._refreshId)
@@ -179,6 +181,15 @@ export default class M3Expressive extends Extension {
         this._tray.disable();
         this._clock.destroy();
         this._motion.disable();
-        this._settings = this._bg = this._iface = this._gtk = this._shell = this._clock = this._motion = this._sliders = this._osd = this._tray = null;
+        this._settings = null;
+        this._bg = null;
+        this._iface = null;
+        this._gtk = null;
+        this._shell = null;
+        this._clock = null;
+        this._motion = null;
+        this._sliders = null;
+        this._osd = null;
+        this._tray = null;
     }
 }
